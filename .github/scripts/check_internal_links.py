@@ -23,16 +23,19 @@ check runs against the `mkdocs build` output instead. Paths are compared case
 sensitively, as the production server does. Absolute links to the site's own
 host are checked the same way as root-relative ones.
 
+<site-url> defaults to the site_url of en/mkdocs.yml.
+
 Usage: check_internal_links.py <site-dir> [<site-url>]
 """
 
 import os
 import posixpath
+import re
 import sys
 from html.parser import HTMLParser
 from urllib.parse import unquote, urlsplit
 
-DEFAULT_SITE_URL = "https://security.docs.wso2.com/en/latest/"
+MKDOCS = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "en", "mkdocs.yml")
 LINK_ATTRIBUTES = {"a": "href", "img": "src", "link": "href", "script": "src", "source": "src"}
 
 
@@ -66,12 +69,17 @@ def exists_case_sensitive(site_dir, relative):
     return True
 
 
+def default_site_url():
+    with open(MKDOCS, encoding="utf-8") as handle:
+        return re.search(r"^site_url:[ \t]*(\S+)", handle.read(), re.M).group(1)
+
+
 def main():
     if len(sys.argv) not in (2, 3):
         print(__doc__.strip().splitlines()[-1])
         return 2
     site_dir = os.path.abspath(sys.argv[1])
-    site = urlsplit(sys.argv[2] if len(sys.argv) == 3 else DEFAULT_SITE_URL)
+    site = urlsplit(sys.argv[2] if len(sys.argv) == 3 else default_site_url())
     base_path = "/" + site.path.strip("/") + "/"
 
     broken = []

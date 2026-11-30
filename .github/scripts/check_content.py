@@ -32,9 +32,12 @@ Every page:
                      gateway or a redirector (Safe Links, URL Defense, google.com/url,
                      lnkd.in, t.co, ...), through a URL shortener (bit.ly, ...), or with a
                      user name and password or a credential, token, or signature
-                     parameter, whose value the message does not show (--fix removes
-                     tracking parameters, and unwraps a wrapper whose query gives the
-                     destination)
+                     parameter, whose value the message does not show; or a link
+                     to a former host of the site (FORMER_HOSTS in
+                     en/hooks/security_announcements/formats.py), which redirects
+                     to the site_url host (--fix removes tracking parameters,
+                     unwraps a wrapper whose query gives the destination, and moves
+                     a link to a former host to the site_url host)
     trailing-slash   a {{#base_path#}} link to a page does not end with "/"   (--fix)
     empty-link       a link with no text or no target
     image-alt        an image has no alt text, or only its file name
@@ -132,6 +135,11 @@ front matter fields are defined in en/hooks/security_announcements/formats.py
     year-folder      (CVE justifications) the published year differs from the year
                      folder
 
+en/mkdocs.yml:
+
+    site-url         site_url is on a former host of the site (FORMER_HOSTS), so every
+                     page names the old host as its canonical URL
+
 Problems recorded in .github/scripts/content_check_baseline.txt are not
 reported. Each line there is "<path> <rule>", or "<path> <rule> <count>" when the
 page has more than one such problem. A page with more problems of a rule than its
@@ -174,6 +182,16 @@ from security_announcements import formats, listings  # noqa: E402
 from security_announcements import text as text_helpers  # noqa: E402
 
 PRODUCTS = formats.products()
+
+
+def _site_host():
+    with open(MKDOCS, encoding="utf-8") as handle:
+        match = re.search(r"^site_url:[ \t]*(\S+)", handle.read(), re.M)
+    return (urllib.parse.urlsplit(match.group(1)).hostname or "").lower() if match else ""
+
+
+SITE_HOST = _site_host()
+
 # Product names corrected anywhere in a page, in lower case, with their official names: the
 # official names in other case, and the old spellings that start with "WSO2 ". Prose may use
 # a short form such as "API Manager", so those old spellings count only in product lines.
@@ -687,6 +705,11 @@ def link_url_problems(page):
             except ValueError:
                 continue
             path = parts.path or "/"
+            if host in formats.FORMER_HOSTS and SITE_HOST and SITE_HOST not in formats.FORMER_HOSTS:
+                current = re.sub(r"(?i)^https?://" + re.escape(parts.netloc), "https://" + SITE_HOST, url, count=1)
+                problems.append((begin, end, "link {} instead of the former host {}, which only redirects "
+                                 "there".format(SITE_HOST, host), current))
+                continue
             query = urllib.parse.parse_qsl(parts.query, keep_blank_values=True)
             if "@" in parts.netloc:
                 problems.append((begin, end, "remove the user name and password from this URL; a password "
@@ -1529,6 +1552,10 @@ def main(argv=None):
             fixed += 1
             site = Site()
             findings = check_nav(site)
+        site_url = re.search(r"^site_url:[ \t]*\S+", site.mkdocs, re.M)
+        if site_url and SITE_HOST in formats.FORMER_HOSTS:
+            findings.append(Finding("site-url", site_url.start(), "set site_url to the site's current host; {} is "
+                                    "a former host, which only redirects there".format(SITE_HOST)))
         line_starts = [0] + [m.end() for m in re.finditer(r"\n", site.mkdocs)]
         for finding in findings:
             line = bisect.bisect_right(line_starts, finding.start)

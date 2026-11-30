@@ -22,7 +22,9 @@ A CVE record's references are how readers of cve.org, NVD, and scanners reach
 the advisory. For each CVE ID that a page of the site links (as
 check_cve_links.py finds them), the script reads the CVE record from the CVE
 Program's API and, when WSO2 assigned it, checks every reference to this site
-against a build of it:
+against a build of it. A reference to a former host of the site (FORMER_HOSTS in
+en/hooks/security_announcements/formats.py) counts as one to this site, since that
+host redirects here:
 
     missing-page   the record links a URL of this site that the build does
                    not have, as a page or a redirect. Correct the record's
@@ -64,6 +66,8 @@ from urllib.parse import unquote, urlsplit
 import check_cve_links
 
 REPO_ROOT = check_cve_links.REPO_ROOT
+sys.path.insert(0, os.path.join(REPO_ROOT, "en", "hooks"))
+from security_announcements.formats import FORMER_HOSTS  # noqa: E402
 ASSIGNER = "WSO2"
 ADVISORY_DIR = "security-announcements/security-advisories"
 ADVISORY_FILE = re.compile(r"^WSO2-\d{4}-\d+\.md$")
@@ -71,7 +75,7 @@ REFRESH = re.compile(r"<meta[^>]+http-equiv=[\"']?refresh[^>]*url=([^\"'>\s]+)",
 
 
 def site_url():
-    """The site_url of en/mkdocs.yml, such as https://security.docs.wso2.com/en/latest/."""
+    """The site_url of en/mkdocs.yml, such as https://security.docs.choreolabs.com/en/latest/."""
     with open(os.path.join(REPO_ROOT, "en", "mkdocs.yml"), encoding="utf-8") as handle:
         match = re.search(r"^site_url:[ \t]*(\S+)", handle.read(), re.M)
     return match.group(1).rstrip("/") + "/"
@@ -130,7 +134,7 @@ def built_file(site_dir, base, url):
     """The built file a URL of this site is served from, or None when the URL is not under base."""
     parts, root = urlsplit(url), urlsplit(base)
     path = parts.path if parts.path.endswith("/") or parts.path + "/" != root.path else root.path
-    if parts.netloc.lower() != root.netloc.lower() or not path.startswith(root.path):
+    if parts.netloc.lower() not in (root.netloc.lower(),) + FORMER_HOSTS or not path.startswith(root.path):
         return None
     rel = unquote(path[len(root.path):])
     if not rel or rel.endswith("/"):
@@ -167,7 +171,7 @@ def main():
         if record is None or record.get("cveMetadata", {}).get("assignerShortName") != ASSIGNER:
             continue  # check_cve_links.py --published reports IDs with no record
         checked += 1
-        ours = [url for url in references(record) if urlsplit(url).netloc.lower() == host]
+        ours = [url for url in references(record) if urlsplit(url).netloc.lower() in (host,) + FORMER_HOSTS]
         if not ours:
             unlinked.append(cve_id)
         linked = set()
