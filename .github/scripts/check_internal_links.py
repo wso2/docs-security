@@ -71,7 +71,7 @@ def exists_case_sensitive(site_dir, relative):
 
 def default_site_url():
     with open(MKDOCS, encoding="utf-8") as handle:
-        return re.search(r"^site_url:[ \t]*(\S+)", handle.read(), re.M).group(1)
+        return re.search(r"^site_url:[ \t]*[\"']?([^\"'\s#]+)", handle.read(), re.M).group(1)
 
 
 def main():

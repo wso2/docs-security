@@ -186,7 +186,7 @@ PRODUCTS = formats.products()
 
 def _site_host():
     with open(MKDOCS, encoding="utf-8") as handle:
-        match = re.search(r"^site_url:[ \t]*(\S+)", handle.read(), re.M)
+        match = re.search(r"^site_url:[ \t]*[\"']?([^\"'\s#]+)", handle.read(), re.M)
     return (urllib.parse.urlsplit(match.group(1)).hostname or "").lower() if match else ""
 
 
@@ -705,11 +705,6 @@ def link_url_problems(page):
             except ValueError:
                 continue
             path = parts.path or "/"
-            if host in formats.FORMER_HOSTS and SITE_HOST and SITE_HOST not in formats.FORMER_HOSTS:
-                current = re.sub(r"(?i)^https?://" + re.escape(parts.netloc), "https://" + SITE_HOST, url, count=1)
-                problems.append((begin, end, "link {} instead of the former host {}, which only redirects "
-                                 "there".format(SITE_HOST, host), current))
-                continue
             query = urllib.parse.parse_qsl(parts.query, keep_blank_values=True)
             if "@" in parts.netloc:
                 problems.append((begin, end, "remove the user name and password from this URL; a password "
@@ -719,6 +714,11 @@ def link_url_problems(page):
                     problems.append((begin, end, "remove the \"{}\" parameter (value not shown) from this URL; "
                                      "it carries a credential, token, or signature, which must be revoked "
                                      "once published".format(name), None))
+            if host in formats.FORMER_HOSTS and SITE_HOST and SITE_HOST not in formats.FORMER_HOSTS:
+                current = re.sub(r"(?i)^https?://" + re.escape(parts.netloc), "https://" + SITE_HOST, url, count=1)
+                problems.append((begin, end, "link {} instead of the former host {}, which only redirects "
+                                 "there".format(SITE_HOST, host), current))
+                continue
             wrapper = next((w for w in LINK_WRAPPERS if host_matches(host, (w[0],)) and
                             (w[1] is None or path == w[1])), None)
             if wrapper:
