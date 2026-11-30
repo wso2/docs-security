@@ -715,9 +715,13 @@ def link_url_problems(page):
                                      "it carries a credential, token, or signature, which must be revoked "
                                      "once published".format(name), None))
             if host in formats.FORMER_HOSTS and SITE_HOST and SITE_HOST not in formats.FORMER_HOSTS:
-                current = re.sub(r"(?i)^https?://" + re.escape(parts.netloc), "https://" + SITE_HOST, url, count=1)
+                current = re.sub(r"(?i)^(?:https?|ftp)://" + re.escape(parts.netloc), "https://" + SITE_HOST, url,
+                                 count=1)
+                current, removed = without_tracking(current, SITE_HOST)
                 problems.append((begin, end, "link {} instead of the former host {}, which only redirects "
-                                 "there".format(SITE_HOST, host), current))
+                                 "there{}".format(SITE_HOST, host, ", and remove the tracking parameter{} {}".format(
+                                     "s" if len(removed) > 1 else "", ", ".join('"{}"'.format(n) for n in removed))
+                                     if removed else ""), current))
                 continue
             wrapper = next((w for w in LINK_WRAPPERS if host_matches(host, (w[0],)) and
                             (w[1] is None or path == w[1])), None)
