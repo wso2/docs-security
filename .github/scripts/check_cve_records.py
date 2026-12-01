@@ -67,6 +67,7 @@ import check_cve_links
 
 REPO_ROOT = check_cve_links.REPO_ROOT
 sys.path.insert(0, os.path.join(REPO_ROOT, "en", "hooks"))
+from security_announcements import formats  # noqa: E402
 from security_announcements.formats import FORMER_HOSTS  # noqa: E402
 ASSIGNER = "WSO2"
 ADVISORY_DIR = "security-announcements/security-advisories"
@@ -76,9 +77,8 @@ REFRESH = re.compile(r"<meta[^>]+http-equiv=[\"']?refresh[^>]*url=([^\"'>\s]+)",
 
 def site_url():
     """The site_url of en/mkdocs.yml, such as https://security.docs.choreolabs.com/en/latest/."""
-    with open(os.path.join(REPO_ROOT, "en", "mkdocs.yml"), encoding="utf-8") as handle:
-        match = re.search(r"^site_url:[ \t]*(\S+)", handle.read(), re.M)
-    return match.group(1).rstrip("/") + "/"
+    url = formats.site_url()
+    return url.rstrip("/") + "/" if url else None
 
 
 def linked_ids():
@@ -134,7 +134,7 @@ def built_file(site_dir, base, url):
     """The built file a URL of this site is served from, or None when the URL is not under base."""
     parts, root = urlsplit(url), urlsplit(base)
     path = parts.path if parts.path.endswith("/") or parts.path + "/" != root.path else root.path
-    if parts.netloc.lower() not in (root.netloc.lower(),) + FORMER_HOSTS or not path.startswith(root.path):
+    if (parts.hostname or "") not in (root.hostname or "",) + FORMER_HOSTS or not path.startswith(root.path):
         return None
     rel = unquote(path[len(root.path):])
     if not rel or rel.endswith("/"):
@@ -153,7 +153,10 @@ def main():
         print("{}: not a directory".format(site_dir))
         return 2
     base = site_url()
-    host = urlsplit(base).netloc.lower()
+    if not base:
+        print("No site_url in en/mkdocs.yml.")
+        return 2
+    host = urlsplit(base).hostname or ""
 
     claims = advisory_claims()
     problems, unlinked, checked = [], [], 0
@@ -171,7 +174,7 @@ def main():
         if record is None or record.get("cveMetadata", {}).get("assignerShortName") != ASSIGNER:
             continue  # check_cve_links.py --published reports IDs with no record
         checked += 1
-        ours = [url for url in references(record) if urlsplit(url).netloc.lower() in (host,) + FORMER_HOSTS]
+        ours = [url for url in references(record) if (urlsplit(url).hostname or "") in (host,) + FORMER_HOSTS]
         if not ours:
             unlinked.append(cve_id)
         linked = set()

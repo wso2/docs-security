@@ -184,10 +184,9 @@ from security_announcements import text as text_helpers  # noqa: E402
 PRODUCTS = formats.products()
 
 
-def _site_host():
-    with open(MKDOCS, encoding="utf-8") as handle:
-        match = re.search(r"^site_url:[ \t]*[\"']?([^\"'\s#]+)", handle.read(), re.M)
-    return (urllib.parse.urlsplit(match.group(1)).hostname or "").lower() if match else ""
+def _site_host(mkdocs_text=None):
+    url = formats.site_url(mkdocs_text)
+    return (urllib.parse.urlsplit(url).hostname or "").lower() if url else ""
 
 
 SITE_HOST = _site_host()
@@ -744,6 +743,26 @@ def link_url_problems(page):
             if removed:
                 problems.append((begin, end, "remove the tracking parameter{} {} from this link".format(
                     "s" if len(removed) > 1 else "", ", ".join('"{}"'.format(n) for n in removed)), clean))
+    problems.extend(former_host_outside_prose(page))
+    return problems
+
+
+def former_host_outside_prose(page):
+    """Former-host URLs in front matter and code, which the checks above skip, as (start, end, message,
+    None): a code sample or a front matter field is changed by hand."""
+    if not SITE_HOST or SITE_HOST in formats.FORMER_HOSTS:
+        return []
+    prose = [(start, end) for start, end, _ in page.prose_spans()]
+    problems = []
+    for match in URL.finditer(page.text):
+        if any(start <= match.start() < end for start, end in prose):
+            continue
+        url = match.group(0).rstrip(URL_END)
+        host = (urllib.parse.urlsplit(url.replace("&amp;", "&")).hostname or "").lower()
+        if host in formats.FORMER_HOSTS:
+            problems.append((match.start(), match.start() + len(url), "link {} instead of the former host {}, "
+                             "which only redirects there; this link is in front matter or code, so change it by "
+                             "hand".format(SITE_HOST, host), None))
     return problems
 
 
@@ -1556,10 +1575,11 @@ def main(argv=None):
             fixed += 1
             site = Site()
             findings = check_nav(site)
-        site_url = re.search(r"^site_url:[ \t]*\S+", site.mkdocs, re.M)
-        if site_url and SITE_HOST in formats.FORMER_HOSTS:
+        site_url = formats.SITE_URL_LINE.search(site.mkdocs)
+        site_host = _site_host(site.mkdocs)
+        if site_url and site_host in formats.FORMER_HOSTS:
             findings.append(Finding("site-url", site_url.start(), "set site_url to the site's current host; {} is "
-                                    "a former host, which only redirects there".format(SITE_HOST)))
+                                    "a former host, which only redirects there".format(site_host)))
         line_starts = [0] + [m.end() for m in re.finditer(r"\n", site.mkdocs)]
         for finding in findings:
             line = bisect.bisect_right(line_starts, finding.start)

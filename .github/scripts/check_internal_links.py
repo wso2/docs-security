@@ -30,12 +30,15 @@ Usage: check_internal_links.py <site-dir> [<site-url>]
 
 import os
 import posixpath
-import re
 import sys
 from html.parser import HTMLParser
 from urllib.parse import unquote, urlsplit
 
-MKDOCS = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "en", "mkdocs.yml")
+import check_cve_links
+
+sys.path.insert(0, os.path.join(check_cve_links.REPO_ROOT, "en", "hooks"))
+from security_announcements import formats  # noqa: E402
+
 LINK_ATTRIBUTES = {"a": "href", "img": "src", "link": "href", "script": "src", "source": "src"}
 
 
@@ -69,17 +72,17 @@ def exists_case_sensitive(site_dir, relative):
     return True
 
 
-def default_site_url():
-    with open(MKDOCS, encoding="utf-8") as handle:
-        return re.search(r"^site_url:[ \t]*[\"']?([^\"'\s#]+)", handle.read(), re.M).group(1)
-
-
 def main():
     if len(sys.argv) not in (2, 3):
         print(__doc__.strip().splitlines()[-1])
         return 2
     site_dir = os.path.abspath(sys.argv[1])
-    site = urlsplit(sys.argv[2] if len(sys.argv) == 3 else default_site_url())
+    url = sys.argv[2] if len(sys.argv) == 3 else formats.site_url()
+    if not url:
+        print("No site_url in en/mkdocs.yml; pass <site-url>.")
+        return 2
+    site = urlsplit(url)
+    own_hosts = ((site.hostname or "").lower(),) + formats.FORMER_HOSTS
     base_path = "/" + site.path.strip("/") + "/"
 
     broken = []
@@ -94,7 +97,7 @@ def main():
                 collector.feed(handle.read())
             for link in collector.links:
                 parts = urlsplit(link)
-                own_host = parts.scheme in ("http", "https") and parts.netloc == site.netloc
+                own_host = parts.scheme in ("http", "https") and (parts.hostname or "") in own_hosts
                 if not own_host and (parts.scheme or parts.netloc):
                     continue
                 if not parts.path:
