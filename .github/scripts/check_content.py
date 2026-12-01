@@ -758,7 +758,10 @@ def former_host_outside_prose(page):
         if any(start <= match.start() < end for start, end in prose):
             continue
         url = match.group(0).rstrip(URL_END)
-        host = (urllib.parse.urlsplit(url.replace("&amp;", "&")).hostname or "").lower()
+        try:
+            host = (urllib.parse.urlsplit(url.replace("&amp;", "&")).hostname or "").lower()
+        except ValueError:
+            continue
         if host in formats.FORMER_HOSTS:
             problems.append((match.start(), match.start() + len(url), "link {} instead of the former host {}, "
                              "which only redirects there; this link is in front matter or code, so change it by "
