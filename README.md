@@ -1,7 +1,7 @@
 # Choreo Labs Security & Compliance Documentation
 ---
 
-To see the **latest released documentation** for the Choreo Labs Security & Compliance Documentation, go to: [https://security.docs.wso2.com/en/latest/](https://security.docs.wso2.com/en/latest/)
+To see the **latest released documentation** for the Choreo Labs Security & Compliance Documentation, go to: [https://security.docs.choreolabs.com/en/latest/](https://security.docs.choreolabs.com/en/latest/)
 
 ## Run the project locally
 
