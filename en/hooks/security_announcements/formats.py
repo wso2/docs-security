@@ -32,6 +32,24 @@ JUSTIFICATION_RE = re.compile(r"^security-announcements/cve-justifications/\d{4}
 INCIDENT_RE = re.compile(r"^security-announcements/incident-clarifications/\d{4}/(?!index\.md$)[^/]+\.md$")
 BULLETIN_RE = re.compile(r"^security-announcements/cloud-security-bulletins/[^/]+/\d{4}/(?!index\.md$)[^/]+\.md$")
 
+# Hosts the site was served from before the host in en/mkdocs.yml site_url. Each one redirects
+# to that host, so links to it still work, and published CVE records still link it; pages and
+# site_url must not use it, or search engines keep the old host as the canonical one.
+FORMER_HOSTS = ("security.docs.wso2.com",)
+
+MKDOCS = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "mkdocs.yml")
+# The site_url line of en/mkdocs.yml; group 1 is its value without YAML quotes or a trailing comment.
+SITE_URL_LINE = re.compile(r"^site_url:[ \t]*[\"']?([^\"'\s#]+)", re.M)
+
+
+def site_url(mkdocs_text=None):
+    """The site_url of en/mkdocs.yml, or of the given mkdocs.yml text, or None when it has none."""
+    if mkdocs_text is None:
+        with open(MKDOCS, encoding="utf-8") as handle:
+            mkdocs_text = handle.read()
+    match = SITE_URL_LINE.search(mkdocs_text)
+    return match.group(1) if match else None
+
 # The info lines of a CVE justification and of an incident clarification: each is a front
 # matter field, shown in this order as "label: value". Older pages wrote the lines by hand,
 # under the other labels listed, which .github/scripts/check_content.py --fix moves into
