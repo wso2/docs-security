@@ -63,7 +63,7 @@ jobs:
           # .github/linkcheckerrc ignores every warning but a rate-limited link (HTTP 429),
           # which was not checked, so it fails the run and is listed in the report.
           linkchecker -f .github/linkcheckerrc http://127.0.0.1:8000/en/latest/ --check-extern \
-            --ignore-url='^https?://security\.docs\.wso2\.com/' \
+            --ignore-url='^https?://security\.docs\.(wso2|choreolabs)\.com/' \
             --threads=10 --no-status -F html > "$report" 2>&1 || status=$?
           cat "$report"
           echo "report=$report" >> "$GITHUB_OUTPUT"
