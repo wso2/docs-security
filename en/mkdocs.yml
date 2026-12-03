@@ -18,7 +18,7 @@
 site_name: Choreo Labs Security and Compliance Documentation
 site_description: Choreo Labs security advisories, CVE justifications, cloud security bulletins, secure coding and deployment guidelines, and how to report a vulnerability.
 site_author: Choreo Labs
-site_url: https://security.docs.wso2.com/en/latest/
+site_url: https://security.docs.choreolabs.com/en/latest/
 
 # Repository
 repo_name: wso2/docs-security
@@ -303,7 +303,7 @@ extra:
       link: https://www.linkedin.com/company/wso2
   site_version: 1.0.0
   cp_timeframe: 2015-2026
-  # Root-relative so links resolve under both prod (security.docs.wso2.com/en/latest/)
+  # Root-relative so links resolve under both prod (security.docs.choreolabs.com/en/latest/)
   # and the local dev server, which mkdocs serves under /en/latest/ because of site_url.
   base_path: '/en/latest'
   nav_list:
