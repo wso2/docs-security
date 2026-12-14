@@ -32,9 +32,12 @@ Every page:
                      gateway or a redirector (Safe Links, URL Defense, google.com/url,
                      lnkd.in, t.co, ...), through a URL shortener (bit.ly, ...), or with a
                      user name and password or a credential, token, or signature
-                     parameter, whose value the message does not show (--fix removes
-                     tracking parameters, and unwraps a wrapper whose query gives the
-                     destination)
+                     parameter, whose value the message does not show; or a link
+                     to a former host of the site (FORMER_HOSTS in
+                     en/hooks/security_announcements/formats.py), which redirects
+                     to the site_url host (--fix removes tracking parameters,
+                     unwraps a wrapper whose query gives the destination, and moves
+                     a link to a former host to the site_url host)
     trailing-slash   a {{#base_path#}} link to a page does not end with "/"   (--fix)
     empty-link       a link with no text or no target
     image-alt        an image has no alt text, or only its file name
@@ -132,6 +135,11 @@ front matter fields are defined in en/hooks/security_announcements/formats.py
     year-folder      (CVE justifications) the published year differs from the year
                      folder
 
+en/mkdocs.yml:
+
+    site-url         site_url is on a former host of the site (FORMER_HOSTS), so every
+                     page names the old host as its canonical URL
+
 Problems recorded in .github/scripts/content_check_baseline.txt are not
 reported. Each line there is "<path> <rule>", or "<path> <rule> <count>" when the
 page has more than one such problem. A page with more problems of a rule than its
@@ -174,6 +182,15 @@ from security_announcements import formats, listings  # noqa: E402
 from security_announcements import text as text_helpers  # noqa: E402
 
 PRODUCTS = formats.products()
+
+
+def _site_host(mkdocs_text=None):
+    url = formats.site_url(mkdocs_text)
+    return (urllib.parse.urlsplit(url).hostname or "").lower() if url else ""
+
+
+SITE_HOST = _site_host()
+
 # Product names corrected anywhere in a page, in lower case, with their official names: the
 # official names in other case, and the old spellings that start with "WSO2 ". Prose may use
 # a short form such as "API Manager", so those old spellings count only in product lines.
@@ -696,6 +713,15 @@ def link_url_problems(page):
                     problems.append((begin, end, "remove the \"{}\" parameter (value not shown) from this URL; "
                                      "it carries a credential, token, or signature, which must be revoked "
                                      "once published".format(name), None))
+            if host in formats.FORMER_HOSTS and SITE_HOST and SITE_HOST not in formats.FORMER_HOSTS:
+                current = re.sub(r"(?i)^(?:https?|ftp)://" + re.escape(parts.netloc), "https://" + SITE_HOST, url,
+                                 count=1)
+                current, removed = without_tracking(current, SITE_HOST)
+                problems.append((begin, end, "link {} instead of the former host {}, which only redirects "
+                                 "there{}".format(SITE_HOST, host, ", and remove the tracking parameter{} {}".format(
+                                     "s" if len(removed) > 1 else "", ", ".join('"{}"'.format(n) for n in removed))
+                                     if removed else ""), current))
+                continue
             wrapper = next((w for w in LINK_WRAPPERS if host_matches(host, (w[0],)) and
                             (w[1] is None or path == w[1])), None)
             if wrapper:
@@ -717,6 +743,29 @@ def link_url_problems(page):
             if removed:
                 problems.append((begin, end, "remove the tracking parameter{} {} from this link".format(
                     "s" if len(removed) > 1 else "", ", ".join('"{}"'.format(n) for n in removed)), clean))
+    problems.extend(former_host_outside_prose(page))
+    return problems
+
+
+def former_host_outside_prose(page):
+    """Former-host URLs in front matter and code, which the checks above skip, as (start, end, message,
+    None): a code sample or a front matter field is changed by hand."""
+    if not SITE_HOST or SITE_HOST in formats.FORMER_HOSTS:
+        return []
+    prose = [(start, end) for start, end, _ in page.prose_spans()]
+    problems = []
+    for match in URL.finditer(page.text):
+        if any(start <= match.start() < end for start, end in prose):
+            continue
+        url = match.group(0).rstrip(URL_END)
+        try:
+            host = (urllib.parse.urlsplit(url.replace("&amp;", "&")).hostname or "").lower()
+        except ValueError:
+            continue
+        if host in formats.FORMER_HOSTS:
+            problems.append((match.start(), match.start() + len(url), "link {} instead of the former host {}, "
+                             "which only redirects there; this link is in front matter or code, so change it by "
+                             "hand".format(SITE_HOST, host), None))
     return problems
 
 
@@ -1529,6 +1578,11 @@ def main(argv=None):
             fixed += 1
             site = Site()
             findings = check_nav(site)
+        site_url = formats.SITE_URL_LINE.search(site.mkdocs)
+        site_host = _site_host(site.mkdocs)
+        if site_url and site_host in formats.FORMER_HOSTS:
+            findings.append(Finding("site-url", site_url.start(), "set site_url to the site's current host; {} is "
+                                    "a former host, which only redirects there".format(site_host)))
         line_starts = [0] + [m.end() for m in re.finditer(r"\n", site.mkdocs)]
         for finding in findings:
             line = bisect.bisect_right(line_starts, finding.start)

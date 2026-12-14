@@ -23,6 +23,8 @@ check runs against the `mkdocs build` output instead. Paths are compared case
 sensitively, as the production server does. Absolute links to the site's own
 host are checked the same way as root-relative ones.
 
+<site-url> defaults to the site_url of en/mkdocs.yml.
+
 Usage: check_internal_links.py <site-dir> [<site-url>]
 """
 
@@ -32,7 +34,11 @@ import sys
 from html.parser import HTMLParser
 from urllib.parse import unquote, urlsplit
 
-DEFAULT_SITE_URL = "https://security.docs.wso2.com/en/latest/"
+import check_cve_links
+
+sys.path.insert(0, os.path.join(check_cve_links.REPO_ROOT, "en", "hooks"))
+from security_announcements import formats  # noqa: E402
+
 LINK_ATTRIBUTES = {"a": "href", "img": "src", "link": "href", "script": "src", "source": "src"}
 
 
@@ -71,7 +77,12 @@ def main():
         print(__doc__.strip().splitlines()[-1])
         return 2
     site_dir = os.path.abspath(sys.argv[1])
-    site = urlsplit(sys.argv[2] if len(sys.argv) == 3 else DEFAULT_SITE_URL)
+    url = sys.argv[2] if len(sys.argv) == 3 else formats.site_url()
+    if not url:
+        print("No site_url in en/mkdocs.yml; pass <site-url>.")
+        return 2
+    site = urlsplit(url)
+    own_hosts = ((site.hostname or "").lower(),) + formats.FORMER_HOSTS
     base_path = "/" + site.path.strip("/") + "/"
 
     broken = []
@@ -86,7 +97,7 @@ def main():
                 collector.feed(handle.read())
             for link in collector.links:
                 parts = urlsplit(link)
-                own_host = parts.scheme in ("http", "https") and parts.netloc == site.netloc
+                own_host = parts.scheme in ("http", "https") and (parts.hostname or "") in own_hosts
                 if not own_host and (parts.scheme or parts.netloc):
                     continue
                 if not parts.path:

@@ -18,7 +18,7 @@
 site_name: Choreo Labs Security and Compliance Documentation
 site_description: Choreo Labs security advisories, CVE justifications, cloud security bulletins, secure coding and deployment guidelines, and how to report a vulnerability.
 site_author: Choreo Labs
-site_url: https://security.docs.wso2.com/en/latest/
+site_url: https://security.docs.choreolabs.com/en/latest/
 
 # Repository
 repo_name: wso2/docs-security
@@ -90,6 +90,7 @@ nav:
         - 'Introduction': 'security-guidelines/secure-engineering-guidelines/secure-coding-guidlines/introduction.md'
         - 'Secure Coding Guide': 'security-guidelines/secure-engineering-guidelines/secure-coding-guidlines/secure-coding-guide.md'
         - 'React': 'security-guidelines/secure-engineering-guidelines/secure-coding-guidlines/general-recommendations-for-react-secure-coding.md'
+        - 'AI and LLM': 'security-guidelines/secure-engineering-guidelines/secure-coding-guidlines/ai-and-llm-secure-coding.md'
         - 'OWASP Top 10 - 2025 Prevention': 'security-guidelines/secure-engineering-guidelines/secure-coding-guidlines/owasp-t10-2025-prevention.md'
         - 'OWASP API Security Top 10 - 2023 Prevention': 'security-guidelines/secure-engineering-guidelines/secure-coding-guidlines/owasp-api-top10-2023-prevention.md'
         - 'Tooling Recommendations for Secure Coding': 'security-guidelines/secure-engineering-guidelines/secure-coding-guidlines/tooling-recommendations-for-secure-coding.md'
@@ -302,7 +303,7 @@ extra:
       link: https://www.linkedin.com/company/wso2
   site_version: 1.0.0
   cp_timeframe: 2015-2026
-  # Root-relative so links resolve under both prod (security.docs.wso2.com/en/latest/)
+  # Root-relative so links resolve under both prod (security.docs.choreolabs.com/en/latest/)
   # and the local dev server, which mkdocs serves under /en/latest/ because of site_url.
   base_path: '/en/latest'
   nav_list:
