@@ -16,6 +16,7 @@ For the in-scope products and services, qualifying criteria, and reward terms, s
 |                                                                                                             |
 | :---------------------------------------------------------------------------------------------------------- |
 | [Abhishek Karle](https://linktr.ee/abhishekkarle)                                                           |
+| [Ade Aulia](https://x.com/soulll38)                                                                         |
 | [Alex Williams from Pellera Technologies](https://www.linkedin.com/in/alexanderwilliamscyber)               |
 | [Claire Wang](https://clairewang.net/)                                                                      |
 | [Damir](https://github.com/Evelynkaz)                                                                       |
@@ -35,6 +36,7 @@ For the in-scope products and services, qualifying criteria, and reward terms, s
 | Sanskaar Pathak                                                                                             |
 | [Suraj Theekshana and Ishan Nim (株式会社CyberCrew)](https://cyber.spool.co.jp/)                                |
 | [Thinh Dang](https://www.linkedin.com/in/thinh-dang-bb4b72170/)                                             |
+| **Yaseen Royqk**                                                                                            |
 
 
 
@@ -76,6 +78,8 @@ For the in-scope products and services, qualifying criteria, and reward terms, s
 | :------------------------------------------------------------------------ |
 | [Abdelkarim Haji](https://www.linkedin.com/in/abdelkarim-haji-4aa84b313/) |
 | [Dylan Ong from Karmasec](https://karmasec.io)                            |
+| [Marcin Sikora](https://www.linkedin.com/in/marcinsikora78/)              |
+| [Naveed Qadir](https://www.linkedin.com/in/naveed-qadir-a99506351)        |
 
 
 ### WSO2 Agent Platform
