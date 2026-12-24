@@ -136,10 +136,7 @@ nav:
       - '': 'security-announcements/incident-clarifications/index.md'
   - 'Security Reporting':
     - 'Report Security Issues': 'security-reporting/report-security-issues.md'
-    - 'Vulnerability Reporting Guidelines': 'security-reporting/vulnerability-reporting-guidelines.md'
-    - 'Reward and Acknowledgement Program':
-      - 'Reward and Acknowledgement Program': 'security-reporting/reward-and-acknowledgement-program/index.md'
-      - 'Security Hall of Fame': 'security-reporting/reward-and-acknowledgement-program/hall-of-fame.md'
+    - 'Security Hall of Fame': 'security-reporting/reward-and-acknowledgement-program/hall-of-fame.md'
     - 'Reporting Service Abuse or Malicious Content': 'security-reporting/abuse-report.md'
 
 # Extensions
@@ -240,6 +237,11 @@ plugins:
         # Published in both the 2023 and 2024 folders with the same text; the 2024 copy is kept
         'security-announcements/security-advisories/2023/WSO2-2023-2075.md': 'security-announcements/security-advisories/2024/WSO2-2023-2075.md'
         'security-announcements/security-advisories/2023/WSO2-2023-2617.md': 'security-announcements/security-advisories/2024/WSO2-2023-2617.md'
+        # Reporting guidelines and the reward program merged into Report Security Issues.
+        # Choreo Labs' cve.org entry links reward-and-acknowledgement-program/#products-services-in-scope;
+        # the redirect page carries the fragment over.
+        'security-reporting/vulnerability-reporting-guidelines.md': 'security-reporting/report-security-issues.md'
+        'security-reporting/reward-and-acknowledgement-program/index.md': 'security-reporting/report-security-issues.md'
         # public-artifacts section retired; point to docs root
         'public-artifacts/index.md': 'index.md'
         # security-processes hub retired; sub-pages remain reachable from nav and home cards

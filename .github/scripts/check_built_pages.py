@@ -44,7 +44,9 @@
                    of partners links (CNA_LINKS) is missing. The entry gives
                    the scope as the #products-services-in-scope section, which
                    MkDocs would name #products-and-services-in-scope, so the
-                   page keeps an explicit anchor.
+                   page keeps an explicit anchor. When the linked page has
+                   moved, its redirect page must carry the fragment over and
+                   the page it leads to must have the anchor.
 
 Usage: check_built_pages.py <site-dir>
 """
@@ -69,6 +71,8 @@ ADVISORY_ID = re.compile(r"WSO2-\d{4}-\d{4}")
 # The scope, policy, and advisories links of WSO2's CNA entry on cve.org: (page, anchor or None).
 CNA_LINKS = (("security-reporting/reward-and-acknowledgement-program", "products-services-in-scope"),
              ("security-announcements", None))
+# The page a redirect page (mkdocs-redirects) leads to.
+REDIRECT = re.compile(r'<title>Redirecting\.\.\.</title>\s*<link rel="canonical" href="([^"]+)">')
 PUBLISHED = re.compile(r'"datePublished":\s*"(\d{4}-\d{2}-\d{2})"')
 
 
@@ -287,9 +291,28 @@ def check_cna_links(site_dir):
             continue
         with open(path, encoding="utf-8") as handle:
             text = handle.read()
+        page = rel
+        moved = REDIRECT.search(text)
+        if moved:
+            target = urlsplit(moved.group(1))
+            if target.scheme or target.netloc:
+                problems.append("{}/: WSO2's cve.org entry links this page, but it redirects off the site to {} "
+                                "[cna-links]".format(rel, moved.group(1)))
+                continue
+            if anchor and "window.location.hash" not in text:
+                problems.append("{}/: WSO2's cve.org entry links #{}, but the redirect page drops the fragment "
+                                "[cna-links]".format(rel, anchor))
+            page = posixpath.normpath(posixpath.join(rel, unquote(target.path)))
+            path = os.path.join(site_dir, page, "index.html")
+            if not os.path.isfile(path):
+                problems.append("{}/: WSO2's cve.org entry links this page, but it redirects to {}/, which the "
+                                "build did not write [cna-links]".format(rel, page))
+                continue
+            with open(path, encoding="utf-8") as handle:
+                text = handle.read()
         if anchor and not re.search(r"\bid=[\"']?{}[\"'\s>]".format(re.escape(anchor)), text):
-            problems.append("{}/: WSO2's cve.org entry links #{}, but the page has no element with that id "
-                            "[cna-links]".format(rel, anchor))
+            problems.append("{}/: WSO2's cve.org entry links #{}, but {} has no element with that id "
+                            "[cna-links]".format(rel, anchor, "the page" if page == rel else page + "/"))
     return problems
 
 
