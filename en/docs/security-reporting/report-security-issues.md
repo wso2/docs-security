@@ -105,20 +105,11 @@ Provide the following information where applicable. Use `Not applicable` or `Not
 Product or service:
 < Name of the affected product or service >
 
-Deployment model:
-< Self-hosted | SaaS | Hybrid >
-
 Version:
 < Product version and update level, where applicable >
 
 Affected component:
 < URL, API, endpoint, parameter, file, or feature >
-
-Test environment:
-< Relevant deployment details and configurations >
-
-Security guidelines applied:
-< Applicable guidelines and relevant configuration changes >
 
 Vulnerability type:
 < Vulnerability category and CWE ID, if known >
@@ -149,12 +140,6 @@ Suggested severity:
 
 Suggested mitigation:
 < Optional >
-
-Existing security announcements reviewed:
-< Related advisory IDs or CVE IDs, if applicable >
-
-Latest applicable version tested:
-< Yes | No, with explanation | Not applicable >
 
 Tools used:
 < Automated scanners, AI tools, or other relevant testing tools >
