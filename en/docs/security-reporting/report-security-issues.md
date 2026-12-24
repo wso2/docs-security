@@ -235,6 +235,8 @@ The following categories generally do not qualify for monetary rewards unless a 
 
 Choreo Labs may assess and address such findings as part of its ongoing security improvement activities.
 
+Choreo Labs determines whether a reported finding constitutes a security vulnerability and whether it qualifies for a reward.
+
 ### Findings without demonstrated security impact
 
 - Self-XSS, where the payload can only be triggered by the user who introduces it.
@@ -270,8 +272,6 @@ The following activities are prohibited and do not qualify for rewards:
 - Unauthorized access to, modification of, or extraction of data belonging to other users, tenants, subscribers, or third parties.
 
 Application-level denial-of-service vulnerabilities may be reported where the vulnerability can be safely demonstrated in an authorized, isolated test environment.
-
-Choreo Labs determines whether a reported finding constitutes a security vulnerability and whether it qualifies for a reward.
 
 ## Rewards
 
