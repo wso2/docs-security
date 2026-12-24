@@ -17,15 +17,17 @@ Report vulnerabilities that can be exploited in a product or service and that ha
 
 ## Before reporting
 
-Complete these checks before you send a report. The report format asks for the results.
+Complete the following checks before submitting a security vulnerability report. These requirements apply to self-hosted, SaaS, and hybrid offerings, where applicable. The report format asks for the results.
 
-1. **Check what is already published.** Search the [Security Advisories]({{#base_path#}}/security-announcements/security-advisories/) for the product and the affected component. For a cloud service, also check the [Cloud Security Bulletins]({{#base_path#}}/security-announcements/cloud-security-bulletins/). For a known CVE in a dependency, read the [CVE Justifications]({{#base_path#}}/security-announcements/cve-justifications/). If an advisory covers the issue, apply the solution it gives. If the issue remains on a version the advisory lists as fixed, report it and give the advisory ID.
-2. **Test a current release.** Download the latest released version from [Choreo Labs Products](https://choreolabs.com/products/downloads/) and test it. If you hold a Choreo Labs subscription, install the latest security updates first.
-3. **Harden the deployment.** Apply the [Security Guidelines for Production Deployment]({{#base_path#}}/security-guidelines/security-guidelines-for-production-deployment/) for the product version you test, then report what remains. A setting that the guidelines already tell operators to change is not a product vulnerability.
-4. **Check the scope.** If you want the finding considered for a reward, confirm that the product and version are in [Products and services in scope](#products-services-in-scope) and that the finding is not one of the [Non-qualifying findings](#non-qualifying-findings).
-5. **Prepare the evidence.** Reproduce the issue on a running instance within the testing limits in [Rules](#rules). Include a proof of concept video, a working proof of concept (the request, script, or payload), or clear steps to reproduce. A report needs at least one of these to be accepted.
+1. **Check for known vulnerabilities.** Review the [Security Advisories]({{#base_path#}}/security-announcements/security-advisories/), [Cloud Security Bulletins]({{#base_path#}}/security-announcements/cloud-security-bulletins/), and [CVE Justifications]({{#base_path#}}/security-announcements/cve-justifications/) for previously disclosed or assessed vulnerabilities. If an existing advisory addresses the issue, verify whether the vulnerability remains reproducible after applying the recommended remediation. If it does, include the relevant advisory ID in your report.
+2. **Test against a current version.** For downloadable products and components, use the latest released version available from [Choreo Labs Products](https://choreolabs.com/products/downloads/). If you have a Choreo Labs subscription, apply the latest available security updates before testing. For SaaS offerings, test against the currently available service.
+3. **Verify security configurations.** Where applicable, follow the [Security Guidelines for Production Deployment]({{#base_path#}}/security-guidelines/security-guidelines-for-production-deployment/) for the product or component being tested. Findings arising solely from configurations that do not follow the documented security guidelines are not considered product vulnerabilities.
+4. **Check the scope.** If you wish to have your finding considered for a reward, confirm that the affected product, service, or version is included in [Products and services in scope](#products-services-in-scope) and review the [Non-qualifying findings](#non-qualifying-findings).
+5. **Validate the vulnerability and prepare evidence.** Reproduce the vulnerability against a running product or service within the testing limits defined in [Rules](#rules). Demonstrate the security impact and provide a proof of concept video, a working proof of concept (request, script, or payload), or clear steps to reproduce the vulnerability. A report needs at least one of these to be accepted.
 
-Do not send raw scanner output, lists of CVE IDs, or lists of outdated libraries. Verify each finding with the checks above and report the ones you have reproduced. Choreo Labs customers submit scan reports for analysis through the Support Portal, as described in [Customer Scan Report Submissions]({{#base_path#}}/security-processes/vulnerability-management-process/#customer-scan-report-submissions).
+Do not submit raw scanner outputs, lists of CVE IDs, or lists of outdated dependencies. Independently validate each finding and demonstrate its exploitability and security impact within the affected product or service.
+
+Choreo Labs customers requiring security scan report analysis should submit their reports through the [Support Portal](https://support.choreolabs.com/), as described in [Customer Scan Report Submissions]({{#base_path#}}/security-processes/vulnerability-management-process/#customer-scan-report-submissions).
 
 <a id="submitting-the-report"></a>
 
@@ -80,7 +82,7 @@ Copy the template, keep the field names as they are, and fill in every field. Wr
 ```text
 Product: <product, service, or open-source project>
 Version: <version, and the update level if you hold a subscription>
-Deployment: <self-hosted on my own infrastructure | my own tenant in <cloud service>>
+Deployment: <self-hosted on my own infrastructure | SaaS, my own tenant in <service> | hybrid>
 Configuration: <default | the settings changed from the default>
 Production deployment guidelines applied: <yes, <the guideline page you followed> | no, because ...>
 Affected component: <URL, API, parameter, file, or feature>
