@@ -17,29 +17,10 @@ Eligible findings may qualify for monetary rewards and recognition through the C
 
 For information on how we assess, prioritize, remediate, and disclose security vulnerabilities, refer to our [Vulnerability Management Process]({{#base_path#}}/security-processes/vulnerability-management-process/).
 
-## Before reporting
-
-Complete the following checks before submitting a security vulnerability report, where applicable to the affected product or service.
-
-1. **Check for known vulnerabilities.** Review the [Security Advisories]({{#base_path#}}/security-announcements/security-advisories/), [Cloud Security Bulletins]({{#base_path#}}/security-announcements/cloud-security-bulletins/), and [CVE Justifications]({{#base_path#}}/security-announcements/cve-justifications/) for previously disclosed or assessed vulnerabilities. If an existing advisory addresses the issue, verify whether the vulnerability remains reproducible after applying the recommended remediation. If it does, include the relevant advisory ID in your report.
-
-2. **Test against a current version.** For downloadable products and components, use the latest released version available from [Choreo Labs Products](https://choreolabs.com/products/downloads/). If you have a Choreo Labs subscription, apply the latest applicable security updates before testing. For SaaS offerings, test against the currently available service. Findings affecting earlier product versions should, wherever possible, be verified against the latest released version before reporting. State the version and update level tested in the report.
-
-3. **Verify security configurations.** Where applicable, follow the [Security Guidelines for Production Deployment]({{#base_path#}}/security-guidelines/security-guidelines-for-production-deployment/) for the product or component being tested. Describe any configuration that differs from the default installation or from these guidelines in the steps to reproduce. Findings arising solely from deployment configurations that do not follow the documented security guidelines are not considered product vulnerabilities.
-
-4. **Check the scope.** Review the [Rules](#rules) before conducting security testing. If you wish to have your finding considered for a reward, review the [Products and services in scope](#products-services-in-scope) and [Non-qualifying findings](#non-qualifying-findings).
-
-5. **Validate the vulnerability.** Reproduce the vulnerability against a running product or service within the permitted testing boundaries. Demonstrate its security impact and provide a working proof of concept, proof-of-concept video, or clear and reproducible steps to demonstrate the vulnerability. Reports without sufficient evidence to reproduce the vulnerability and assess its security impact will not be accepted.
-
-Do not submit raw scanner outputs, lists of CVE IDs, or lists of outdated dependencies. Each finding must be independently validated, with evidence demonstrating its exploitability and security impact within the affected product or service.
-
-Choreo Labs product and service subscribers (customers) requiring security scan report analysis should submit their reports through the Support Portal, as described in [Customer Scan Report Submissions]({{#base_path#}}/security-processes/vulnerability-management-process/#customer-scan-report-submissions).
-
 <a id="submitting-the-report"></a>
+<a id="security-mailing-lists"></a>
 
 ## Where to report
-
-### Security mailing lists
 
 Security researchers and community members should report security vulnerabilities through the following confidential reporting channels.
 
@@ -57,15 +38,78 @@ If you are unsure which reporting channel applies, submit your report to [securi
 
     Do not publicly disclose vulnerability details before Choreo Labs has completed the applicable coordinated disclosure process.
 
-To report abusive activity or malicious content on a Choreo Labs-owned domain, refer to [Reporting Service Abuse or Malicious Content]({{#base_path#}}/security-reporting/abuse-report/).
+Before sending a report, complete the checks in [Before reporting](#before-reporting) and write the report in the [Report format](#report-format).
 
-### Choreo Labs Support Portal
+<a id="choreo-labs-support-portal"></a>
 
 Choreo Labs product and service subscribers (customers) may report security vulnerabilities through the appropriate security mailing list or by opening a confidential support ticket through the [Choreo Labs Support Portal](https://support.choreolabs.com/).
 
-### Confidentiality
+<a id="confidentiality"></a>
 
 Security vulnerability reports are handled confidentially and shared only with authorized personnel involved in their assessment, remediation, and disclosure.
+
+To report abusive activity or malicious content on a Choreo Labs-owned domain, refer to [Reporting Service Abuse or Malicious Content]({{#base_path#}}/security-reporting/abuse-report/).
+
+## Before reporting
+
+Complete the following checks before submitting a security vulnerability report, where applicable to the affected product or service.
+
+1. **Check for known vulnerabilities.** Review the [Security Advisories]({{#base_path#}}/security-announcements/security-advisories/), [Cloud Security Bulletins]({{#base_path#}}/security-announcements/cloud-security-bulletins/), and [CVE Justifications]({{#base_path#}}/security-announcements/cve-justifications/) for previously disclosed or assessed vulnerabilities. If an existing advisory addresses the issue, verify whether the vulnerability remains reproducible after applying the recommended remediation. If it does, include the relevant advisory ID in your report.
+
+2. **Test against a current version.** For downloadable products and components, use the latest released version available from [Choreo Labs Products](https://choreolabs.com/products/downloads/). If you have a Choreo Labs subscription, apply the latest applicable security updates before testing. For SaaS offerings, test against the currently available service. Findings affecting earlier product versions should, wherever possible, be verified against the latest released version before reporting. State the version and update level tested in the report.
+
+3. **Verify security configurations.** Where applicable, follow the [Security Guidelines for Production Deployment]({{#base_path#}}/security-guidelines/security-guidelines-for-production-deployment/) for the product or component being tested. Describe any configuration that differs from the default installation or from these guidelines in the steps to reproduce. Findings arising solely from deployment configurations that do not follow the documented security guidelines are not considered product vulnerabilities.
+
+4. **Check the scope.** Review the [Testing rules](#testing-rules) before conducting security testing. If you wish to have your finding considered for a reward, review the [Products and services in scope](#products-services-in-scope) and [Non-qualifying findings](#non-qualifying-findings).
+
+5. **Validate the vulnerability.** Reproduce the vulnerability against a running product or service within the permitted testing boundaries. Demonstrate its security impact and provide a working proof of concept, proof-of-concept video, or clear and reproducible steps to demonstrate the vulnerability. Reports without sufficient evidence to reproduce the vulnerability and assess its security impact will not be accepted.
+
+Do not submit raw scanner outputs, lists of CVE IDs, or lists of outdated dependencies. Each finding must be independently validated, with evidence demonstrating its exploitability and security impact within the affected product or service.
+
+Choreo Labs product and service subscribers (customers) requiring security scan report analysis should submit their reports through the Support Portal, as described in [Customer Scan Report Submissions]({{#base_path#}}/security-processes/vulnerability-management-process/#customer-scan-report-submissions).
+
+<a id="rules"></a>
+
+## Testing rules
+
+To participate in the Choreo Labs Security Reward and Acknowledgement Program, reporters must comply with the following requirements.
+
+### Authorized security testing
+
+- Conduct security testing only against self-hosted deployments on infrastructure you own or control, or authorized accounts and tenants within Choreo Labs offerings.
+- For hybrid offerings, ensure that testing remains within the authorized boundaries of the affected components.
+- Where a vulnerability can be reproduced against a self-hosted equivalent, use an isolated self-hosted test environment.
+- Use test accounts and synthetic data under your control.
+- Do not access, modify, delete, or extract data belonging to other users, tenants, subscribers, or third parties.
+- Do not perform denial-of-service testing, resource exhaustion, large-scale fuzzing, or other disruptive testing against Choreo Labs-managed services.
+- Do not establish persistence, introduce malicious artifacts, or perform activities beyond what is necessary to demonstrate the vulnerability.
+- If testing results in unexpected access to sensitive information or resources outside your authorized environment, stop testing and report the finding immediately.
+
+### Prohibited testing activities
+
+The following activities are prohibited and do not qualify for rewards:
+
+- Social engineering or phishing targeting employees, subscribers, partners, or community members.
+- Physical security testing of offices, data centers, or other facilities.
+- Network-level or volumetric denial-of-service attacks.
+- Destructive testing or testing that disrupts shared services.
+- Unauthorized access to customer or third-party systems.
+
+Application-level denial-of-service vulnerabilities may be reported where the vulnerability can be safely demonstrated in an authorized, isolated test environment.
+
+### Out-of-scope environments
+
+The following environments are excluded from the reward program and are not authorized testing targets:
+
+- Internal development, testing, and staging environments.
+- Demonstration environments.
+- Choreo Labs corporate websites and internal systems.
+- Subscriber-owned or customer-managed deployments other than authorized test environments controlled by the reporter.
+- Third-party systems, services, and infrastructure.
+
+Security concerns affecting these environments may still be reported through the appropriate reporting channel.
+
+The exclusion of a deployment from authorized testing does not automatically exclude an underlying Choreo Labs product vulnerability from assessment.
 
 <a id="what-to-include-in-the-report"></a>
 
@@ -164,6 +208,49 @@ Automated security testing tools and AI-assisted tools may be used to identify v
 
 The use of automated or AI-assisted tools does not, by itself, affect reward eligibility. Unverified, speculative, or fabricated findings will not be accepted.
 
+## After you report
+
+### Assessment and response
+
+Choreo Labs aims to provide an initial response within seven days of receiving a security vulnerability report.
+
+Reports are assessed in accordance with our [Vulnerability Management Process]({{#base_path#}}/security-processes/vulnerability-management-process/).
+
+During the assessment, we may:
+
+- Request additional information or reproduction evidence.
+- Determine that the reported finding does not constitute a security vulnerability.
+- Identify the finding as previously reported, disclosed, or internally known.
+- Confirm the finding as a security vulnerability and proceed with the applicable remediation process.
+
+An acknowledgement of receipt does not constitute acceptance of a vulnerability, confirmation of severity, CVE assignment, or reward eligibility.
+
+### Responsible disclosure
+
+- Report vulnerabilities through the confidential channels documented in [Where to report](#where-to-report).
+- Provide accurate, verified, and reproducible information.
+- Maintain the confidentiality of reported vulnerabilities and follow the coordinated disclosure process.
+- Do not publicly disclose vulnerability details before Choreo Labs has completed the applicable coordinated disclosure process.
+- Conduct all communications related to a report through the original reporting channel.
+
+Remediation and disclosure timelines depend on the nature and severity of the vulnerability, the affected products and services, and the applicable vulnerability management process.
+
+For accepted vulnerabilities, Choreo Labs coordinates disclosure with the reporter in accordance with its established vulnerability management and coordinated disclosure processes.
+
+### CVE assignment
+
+Choreo Labs is a [CVE Numbering Authority (CNA)](https://www.cve.org/PartnerInformation/ListofPartners/partner/WSO2).
+
+CVE assignment is assessed in accordance with the applicable CNA scope and CVE Program requirements.
+
+For confirmed vulnerabilities affecting independently deployable products and components, Choreo Labs assesses CVE assignment eligibility and publishes applicable [Security Advisories]({{#base_path#}}/security-announcements/security-advisories/).
+
+For vulnerabilities affecting Choreo Labs-managed services, including SaaS and managed components of hybrid offerings, CVE assignment is assessed based on the applicable CVE Program requirements and the nature of the vulnerability.
+
+Vulnerabilities addressed within Choreo Labs-managed services may be communicated through [Cloud Security Bulletins]({{#base_path#}}/security-announcements/cloud-security-bulletins/) using a reference ID.
+
+CVE assignment, vulnerability acceptance, and reward eligibility are assessed independently.
+
 <!-- Choreo Labs' CNA entry on cve.org links this section. -->
 <a id="products-services-in-scope"></a>
 
@@ -201,34 +288,6 @@ Findings affecting other product versions are assessed on a case-by-case basis, 
 
 The acceptance of a vulnerability report does not extend the support lifecycle or security update obligations applicable to the affected product version.
 
-### Out-of-scope environments
-
-The following environments are excluded from the reward program and are not authorized testing targets:
-
-- Internal development, testing, and staging environments.
-- Demonstration environments.
-- Choreo Labs corporate websites and internal systems.
-- Subscriber-owned or customer-managed deployments other than authorized test environments controlled by the reporter.
-- Third-party systems, services, and infrastructure.
-
-Security concerns affecting these environments may still be reported through the appropriate reporting channel.
-
-The exclusion of a deployment from authorized testing does not automatically exclude an underlying Choreo Labs product vulnerability from assessment.
-
-### CVE assignment
-
-Choreo Labs is a [CVE Numbering Authority (CNA)](https://www.cve.org/PartnerInformation/ListofPartners/partner/WSO2).
-
-CVE assignment is assessed in accordance with the applicable CNA scope and CVE Program requirements.
-
-For confirmed vulnerabilities affecting independently deployable products and components, Choreo Labs assesses CVE assignment eligibility and publishes applicable [Security Advisories]({{#base_path#}}/security-announcements/security-advisories/).
-
-For vulnerabilities affecting Choreo Labs-managed services, including SaaS and managed components of hybrid offerings, CVE assignment is assessed based on the applicable CVE Program requirements and the nature of the vulnerability.
-
-Vulnerabilities addressed within Choreo Labs-managed services may be communicated through [Cloud Security Bulletins]({{#base_path#}}/security-announcements/cloud-security-bulletins/) using a reference ID.
-
-CVE assignment, vulnerability acceptance, and reward eligibility are assessed independently.
-
 ## Non-qualifying findings
 
 The following categories generally do not qualify for monetary rewards unless a significant security impact is demonstrated.
@@ -260,34 +319,11 @@ Choreo Labs determines whether a reported finding constitutes a security vulnera
 - DNS and email authentication configuration recommendations without demonstrated security impact.
 - Exposure of administrative interfaces resulting solely from deployment configurations that do not follow the published security guidelines.
 
-### Prohibited testing activities
-
-The following activities are prohibited and do not qualify for rewards:
-
-- Social engineering or phishing targeting employees, subscribers, partners, or community members.
-- Physical security testing of offices, data centers, or other facilities.
-- Network-level or volumetric denial-of-service attacks.
-- Destructive testing or testing that disrupts shared services.
-- Unauthorized access to customer or third-party systems.
-- Unauthorized access to, modification of, or extraction of data belonging to other users, tenants, subscribers, or third parties.
-
-Application-level denial-of-service vulnerabilities may be reported where the vulnerability can be safely demonstrated in an authorized, isolated test environment.
-
 ## Rewards
 
 Security researchers who responsibly disclose previously unknown vulnerabilities affecting Choreo Labs products and services may qualify for monetary rewards and public acknowledgement on the [Security Hall of Fame]({{#base_path#}}/security-reporting/reward-and-acknowledgement-program/hall-of-fame/).
 
-All reported vulnerabilities are assessed by Choreo Labs. Reward eligibility, severity, and the applicable reward amount are determined based on the outcome of the assessment.
-
-Factors considered include:
-
-- Demonstrated security impact on the confidentiality, integrity, or availability of the affected product or service.
-- Whether the vulnerability has previously been reported, disclosed, or identified internally.
-- Whether the affected product, service, and finding fall within the program scope.
-- The applicable product support lifecycle and whether the underlying vulnerability has already been addressed in a subsequent product version or security update.
-- Compliance with the authorized testing and responsible disclosure requirements.
-
-A confirmed vulnerability does not automatically guarantee a reward. The final decision on reward eligibility, severity, and amount rests with Choreo Labs.
+### Reward amounts
 
 Severity is assessed by Choreo Labs using the [Common Vulnerability Scoring System v3.1](https://www.first.org/cvss/v3.1/specification-document).
 
@@ -302,34 +338,19 @@ These reward amounts apply to eligible vulnerabilities reported on or after July
 
 Eligible vulnerabilities reported before this date qualify for a flat reward of USD 50.
 
-Rewards are paid by wire transfer, subject to applicable restrictions. Bank account details are requested after a reward is confirmed and must not be included in the vulnerability report.
-
-Reward processing takes place following remediation and the applicable vulnerability announcement or disclosure process.
-
-## Rules
-
-To participate in the Choreo Labs Security Reward and Acknowledgement Program, reporters must comply with the following requirements.
-
-### Authorized security testing
-
-- Conduct security testing only against self-hosted deployments on infrastructure you own or control, or authorized accounts and tenants within Choreo Labs offerings.
-- For hybrid offerings, ensure that testing remains within the authorized boundaries of the affected components.
-- Where a vulnerability can be reproduced against a self-hosted equivalent, use an isolated self-hosted test environment.
-- Use test accounts and synthetic data under your control.
-- Do not access, modify, delete, or extract data belonging to other users, tenants, subscribers, or third parties.
-- Do not perform denial-of-service testing, resource exhaustion, large-scale fuzzing, or other disruptive testing against Choreo Labs-managed services.
-- Do not establish persistence, introduce malicious artifacts, or perform activities beyond what is necessary to demonstrate the vulnerability.
-- If testing results in unexpected access to sensitive information or resources outside your authorized environment, stop testing and report the finding immediately.
-
-### Responsible disclosure
-
-- Report vulnerabilities through the confidential channels documented in [Where to report](#where-to-report).
-- Provide accurate, verified, and reproducible information.
-- Maintain the confidentiality of reported vulnerabilities and follow the coordinated disclosure process.
-- Do not publicly disclose vulnerability details before Choreo Labs has completed the applicable coordinated disclosure process.
-- Conduct all communications related to a report through the original reporting channel.
-
 ### Reward eligibility
+
+All reported vulnerabilities are assessed by Choreo Labs. Reward eligibility, severity, and the applicable reward amount are determined based on the outcome of the assessment.
+
+Factors considered include:
+
+- Demonstrated security impact on the confidentiality, integrity, or availability of the affected product or service.
+- Whether the vulnerability has previously been reported, disclosed, or identified internally.
+- Whether the affected product, service, and finding fall within the program scope.
+- The applicable product support lifecycle and whether the underlying vulnerability has already been addressed in a subsequent product version or security update.
+- Compliance with the authorized testing and responsible disclosure requirements.
+
+A confirmed vulnerability does not automatically guarantee a reward.
 
 - Rewards are considered only for the first reporter who responsibly discloses a previously unknown vulnerability and provides sufficient information for its validation.
 - Multiple reports arising from the same underlying vulnerability are generally treated as a single finding.
@@ -337,21 +358,8 @@ To participate in the Choreo Labs Security Reward and Acknowledgement Program, r
 - Failure to comply with the program rules may result in disqualification from reward consideration.
 - Vulnerability severity, reward eligibility, reward amounts, and public acknowledgement are determined by Choreo Labs in accordance with this program.
 
-## After you report
+### Reward payment
 
-Choreo Labs aims to provide an initial response within seven days of receiving a security vulnerability report.
+Rewards are paid by wire transfer, subject to applicable restrictions. Bank account details are requested after a reward is confirmed and must not be included in the vulnerability report.
 
-Reports are assessed in accordance with our [Vulnerability Management Process]({{#base_path#}}/security-processes/vulnerability-management-process/).
-
-During the assessment, we may:
-
-- Request additional information or reproduction evidence.
-- Determine that the reported finding does not constitute a security vulnerability.
-- Identify the finding as previously reported, disclosed, or internally known.
-- Confirm the finding as a security vulnerability and proceed with the applicable remediation process.
-
-An acknowledgement of receipt does not constitute acceptance of a vulnerability, confirmation of severity, CVE assignment, or reward eligibility.
-
-Remediation and disclosure timelines depend on the nature and severity of the vulnerability, the affected products and services, and the applicable vulnerability management process.
-
-For accepted vulnerabilities, Choreo Labs coordinates disclosure with the reporter in accordance with its established vulnerability management and coordinated disclosure processes.
+Reward processing takes place following remediation and the applicable vulnerability announcement or disclosure process.
