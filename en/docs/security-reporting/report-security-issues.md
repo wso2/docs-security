@@ -263,7 +263,7 @@ Choreo Labs may assess and address such findings as part of its ongoing security
 The following activities are prohibited and do not qualify for rewards:
 
 - Social engineering or phishing targeting employees, subscribers, partners, or community members.
-- Physical attacks against offices, infrastructure, or personnel.
+- Physical security testing of offices, data centers, or other facilities.
 - Network-level or volumetric denial-of-service attacks.
 - Destructive testing or testing that disrupts shared services.
 - Unauthorized access to customer or third-party systems.
