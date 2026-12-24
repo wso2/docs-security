@@ -77,6 +77,7 @@ To participate in the Choreo Labs Security Reward and Acknowledgement Program, r
 ### Authorized security testing
 
 - Conduct security testing only against self-hosted deployments on infrastructure you own or control, or authorized accounts and tenants within Choreo Labs offerings.
+- When testing Choreo Labs-managed services, comply with the terms of use that apply to the service.
 - For hybrid offerings, ensure that testing remains within the authorized boundaries of the affected components.
 - Where a vulnerability can be reproduced against a self-hosted equivalent, use an isolated self-hosted test environment.
 - Use test accounts and synthetic data under your control.
