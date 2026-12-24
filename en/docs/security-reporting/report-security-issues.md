@@ -289,7 +289,7 @@ Factors considered include:
 
 A confirmed vulnerability does not automatically guarantee a reward. The final decision on reward eligibility, severity, and amount rests with Choreo Labs.
 
-Severity is assessed by Choreo Labs using the [Common Vulnerability Scoring System v3.1](https://www.first.org/cvss/specification-document).
+Severity is assessed by Choreo Labs using the [Common Vulnerability Scoring System v3.1](https://www.first.org/cvss/v3.1/specification-document).
 
 | Severity | CVSS score  | Reward  |
 | -------- | ----------- | ------- |
@@ -302,7 +302,7 @@ These reward amounts apply to eligible vulnerabilities reported on or after July
 
 Eligible vulnerabilities reported before this date qualify for a flat reward of USD 50.
 
-Rewards are provided through an Amazon gift voucher or PayPal transfer, subject to availability and applicable restrictions.
+Rewards are paid by wire transfer, subject to applicable restrictions. Bank account details are requested after a reward is confirmed and must not be included in the vulnerability report.
 
 Reward processing takes place following remediation and the applicable vulnerability announcement or disclosure process.
 
