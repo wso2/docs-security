@@ -46,13 +46,13 @@ Choreo Labs product and service subscribers (customers) may report security vuln
 
 <a id="confidentiality"></a>
 
-Security vulnerability reports are handled confidentially and shared only with authorized personnel involved in their assessment, remediation, and disclosure.
+Vulnerability reports are handled confidentially and shared only with authorized personnel involved in their assessment, remediation, and disclosure.
 
 To report abusive activity or malicious content on a Choreo Labs-owned domain, refer to [Reporting Service Abuse or Malicious Content]({{#base_path#}}/security-reporting/abuse-report/).
 
 ## Before reporting
 
-Complete the following checks before submitting a security vulnerability report, where applicable to the affected product or service.
+Complete the following checks before submitting a vulnerability report, where applicable to the affected product or service.
 
 1. **Check for known vulnerabilities.** Review the [Security Advisories]({{#base_path#}}/security-announcements/security-advisories/), [Cloud Security Bulletins]({{#base_path#}}/security-announcements/cloud-security-bulletins/), and [CVE Justifications]({{#base_path#}}/security-announcements/cve-justifications/) for previously disclosed or assessed vulnerabilities. If an existing advisory addresses the issue, verify whether the vulnerability remains reproducible after applying the recommended remediation. If it does, include the relevant advisory ID in your report.
 
@@ -194,7 +194,7 @@ Acknowledgement preference:
 
 Reports must contain sufficient information to reproduce and assess the vulnerability. We may request additional information where necessary.
 
-The suggested severity reflects the reporter's assessment and must be supported by the demonstrated security impact and applicable CVSS v3.1 metrics. Choreo Labs independently assesses the reported vulnerability and determines its final severity, classification, and reward eligibility.
+The suggested severity reflects the reporter's assessment and must be supported by the demonstrated security impact and applicable CVSS v3.1 metrics. Choreo Labs independently assesses the reported finding and determines its final severity, classification, and reward eligibility.
 
 ### Reports prepared using automated or AI tools
 
@@ -212,7 +212,7 @@ The use of automated or AI-assisted tools does not, by itself, affect reward eli
 
 ### Assessment and response
 
-Choreo Labs aims to provide an initial response within seven days of receiving a security vulnerability report.
+Choreo Labs aims to provide an initial response within seven days of receiving a vulnerability report.
 
 Reports are assessed in accordance with our [Vulnerability Management Process]({{#base_path#}}/security-processes/vulnerability-management-process/).
 
@@ -223,7 +223,7 @@ During the assessment, we may:
 - Identify the finding as previously reported, disclosed, or internally known.
 - Confirm the finding as a security vulnerability and proceed with the applicable remediation process.
 
-An acknowledgement of receipt does not constitute acceptance of a vulnerability, confirmation of severity, CVE assignment, or reward eligibility.
+An acknowledgement of receipt does not constitute acceptance of the finding as a vulnerability, confirmation of severity, CVE assignment, or reward eligibility.
 
 ### Responsible disclosure
 
@@ -258,7 +258,7 @@ CVE assignment, vulnerability acceptance, and reward eligibility are assessed in
 
 The Choreo Labs Security Reward and Acknowledgement Program covers security vulnerabilities affecting Choreo Labs products and services, including self-hosted, SaaS, and hybrid offerings.
 
-A reported vulnerability must demonstrate a genuine security impact on the confidentiality, integrity, or availability of an affected product or service to be considered for a reward.
+A reported finding must demonstrate a genuine security impact on the confidentiality, integrity, or availability of an affected product or service to be considered for a reward.
 
 All reported findings are subject to assessment by Choreo Labs. Reward eligibility, severity, and the applicable reward amount are determined based on the findings of the assessment, including the demonstrated impact, affected product or service, whether the issue has previously been reported or disclosed, and compliance with the program rules.
 
@@ -340,7 +340,7 @@ Eligible vulnerabilities reported before this date qualify for a flat reward of 
 
 ### Reward eligibility
 
-All reported vulnerabilities are assessed by Choreo Labs. Reward eligibility, severity, and the applicable reward amount are determined based on the outcome of the assessment.
+All reported findings are assessed by Choreo Labs. Reward eligibility, severity, and the applicable reward amount are determined based on the outcome of the assessment.
 
 Factors considered include:
 
