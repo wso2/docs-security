@@ -29,7 +29,7 @@ Complete the following checks before submitting a security vulnerability report,
 
 4. **Check the scope.** Review the [Rules](#rules) before conducting security testing. If you wish to have your finding considered for a reward, review the [Products and services in scope](#products-services-in-scope) and [Non-qualifying findings](#non-qualifying-findings).
 
-5. **Validate the vulnerability.** Reproduce the vulnerability against a running product or service within the permitted testing boundaries. Demonstrate its security impact and provide a working proof of concept, proof-of-concept video, or clear steps to reproduce the vulnerability.
+5. **Validate the vulnerability.** Reproduce the vulnerability against a running product or service within the permitted testing boundaries. Demonstrate its security impact and provide a working proof of concept, proof-of-concept video, or clear and reproducible steps to demonstrate the vulnerability. Reports without sufficient evidence to reproduce the vulnerability and assess its security impact will not be accepted.
 
 Do not submit raw scanner outputs, lists of CVE IDs, or lists of outdated dependencies. Each finding must be independently validated, with evidence demonstrating its exploitability and security impact within the affected product or service.
 
@@ -75,15 +75,19 @@ Submit a separate report for each distinct vulnerability. Findings affecting mul
 
 Provide all follow-up information in the original email thread. Repeated submissions of the same finding do not constitute separate vulnerability reports.
 
-Reports should be submitted in English, preferably using the format below.
+Reports must be submitted in English using the format below. Where a field is not applicable or cannot be verified, explicitly indicate this in the report.
 
 Remove credentials, authentication tokens, private keys, personal data, and other sensitive information from the report and supporting evidence.
 
 ### Subject
 
+Use the following subject format:
+
 ```text
 [Suggested severity] Product or service: Short description of the vulnerability
 ```
+
+The suggested severity must be Critical, High, Medium, or Low, based on the [Common Vulnerability Scoring System (CVSS) v3.1](https://www.first.org/cvss/v3.1/specification-document).
 
 Include the affected product version where applicable.
 
@@ -141,7 +145,7 @@ Security impact:
 < Demonstrated impact on confidentiality, integrity, or availability >
 
 Suggested severity:
-< Severity, CVSS v3.1 score and vector, if available >
+< Suggested severity, CVSS v3.1 score and vector, and justification for the selected CVSS metrics based on the demonstrated security impact >
 
 Suggested mitigation:
 < Optional >
@@ -161,7 +165,7 @@ Acknowledgement preference:
 
 Reports must contain sufficient information to reproduce and assess the vulnerability. We may request additional information where necessary.
 
-The suggested severity is the reporter's assessment. Choreo Labs determines the final severity based on its analysis of the confirmed vulnerability.
+The suggested severity reflects the reporter's assessment and must be supported by the demonstrated security impact and applicable CVSS v3.1 metrics. Choreo Labs independently assesses the reported vulnerability and determines its final severity, classification, and reward eligibility.
 
 ### Reports prepared using automated or AI tools
 
