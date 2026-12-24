@@ -9,7 +9,7 @@ version: 4.0
 <p class="doc-info">Version: 4.0</p>
 ___
 
-Choreo Labs welcomes responsible disclosure of security vulnerabilities affecting its products and services, including self-hosted, SaaS, and hybrid offerings.
+Choreo Labs welcomes responsible disclosure of security issues affecting its products and services, including self-hosted, SaaS, and hybrid offerings.
 
 Eligible findings may qualify for monetary rewards and recognition through the Choreo Labs Security [Reward and Acknowledgement Program](#rewards).
 
@@ -18,37 +18,37 @@ Eligible findings may qualify for monetary rewards and recognition through the C
 
 ## Where to report
 
-Security researchers and community members should report security vulnerabilities through the following confidential reporting channels.
+Security researchers and community members should report security issues through the following confidential reporting channels.
 
 | Scope | Email address |
 | --- | --- |
-| Security vulnerabilities affecting Choreo Labs-managed cloud services, including SaaS and managed components of hybrid offerings | [cloud-security@choreolabs.com](mailto:cloud-security@choreolabs.com) |
-| Security vulnerabilities affecting self-hosted products and independently deployable components, and other security concerns relevant to Choreo Labs | [security@choreolabs.com](mailto:security@choreolabs.com) |
+| Security issues affecting Choreo Labs-managed cloud services, including SaaS and managed components of hybrid offerings | [cloud-security@choreolabs.com](mailto:cloud-security@choreolabs.com) |
+| Security issues affecting self-hosted products and independently deployable components, and other security concerns relevant to Choreo Labs | [security@choreolabs.com](mailto:security@choreolabs.com) |
 
 If you are unsure which reporting channel applies, submit your report to [security@choreolabs.com](mailto:security@choreolabs.com).
 
 !!! warning
-    Do not disclose security vulnerabilities through public GitHub issues, discussions, pull requests, forums, blogs, social media, or other public channels.
+    Do not disclose security issues through public GitHub issues, discussions, pull requests, forums, blogs, social media, or other public channels.
 
     If a GitHub repository provides a private vulnerability reporting mechanism, use it only where explicitly authorized by Choreo Labs.
 
-    Do not publicly disclose vulnerability details before Choreo Labs has completed the applicable coordinated disclosure process.
+    Do not publicly disclose details of a reported security issue before Choreo Labs has completed the applicable coordinated disclosure process.
 
 Before sending a report, complete the checks in [Before reporting](#before-reporting) and write the report in the [Report format](#report-format).
 
 <a id="choreo-labs-support-portal"></a>
 
-Choreo Labs product and service subscribers (customers) may report security vulnerabilities through the appropriate security mailing list or by opening a confidential support ticket through the [Choreo Labs Support Portal](https://support.choreolabs.com/).
+Choreo Labs product and service subscribers (customers) may report security issues through the appropriate security mailing list or by opening a confidential support ticket through the [Choreo Labs Support Portal](https://support.choreolabs.com/).
 
 <a id="confidentiality"></a>
 
-Vulnerability reports are handled confidentially and shared only with authorized personnel involved in their assessment, remediation, and disclosure.
+Security issue reports are handled confidentially and shared only with authorized personnel involved in their assessment, remediation, and disclosure.
 
 To report abusive activity or malicious content on a Choreo Labs-owned domain, refer to [Reporting Service Abuse or Malicious Content]({{#base_path#}}/security-reporting/abuse-report/).
 
 ## Before reporting
 
-Complete the following checks before submitting a vulnerability report, where applicable to the affected product or service.
+Complete the following checks before submitting a report, where applicable to the affected product or service.
 
 1. **Check for known vulnerabilities.** Review the [Security Advisories]({{#base_path#}}/security-announcements/security-advisories/), [Cloud Security Bulletins]({{#base_path#}}/security-announcements/cloud-security-bulletins/), and [CVE Justifications]({{#base_path#}}/security-announcements/cve-justifications/) for previously disclosed or assessed vulnerabilities. If an existing advisory addresses the issue, verify whether the vulnerability remains reproducible after applying the recommended remediation. If it does, include the relevant advisory ID in your report.
 
@@ -58,11 +58,40 @@ Complete the following checks before submitting a vulnerability report, where ap
 
 4. **Check the scope.** Review the [Testing rules](#testing-rules) before conducting security testing. If you wish to have your finding considered for a reward, review the [Products and services in scope](#products-services-in-scope) and [Non-qualifying findings](#non-qualifying-findings).
 
-5. **Validate the vulnerability.** Reproduce the vulnerability against a running product or service within the permitted testing boundaries. Demonstrate its security impact and provide a working proof of concept, proof-of-concept video, or clear and reproducible steps to demonstrate the vulnerability. Reports without sufficient evidence to reproduce the vulnerability and assess its security impact will not be accepted.
+5. **Validate the finding.** Reproduce the issue against a running product or service within the permitted testing boundaries. Demonstrate its security impact and provide a working proof of concept, proof-of-concept video, or clear and reproducible steps to demonstrate it. Reports without sufficient evidence to reproduce the issue and assess its security impact will not be accepted.
 
 Do not submit raw scanner outputs, lists of CVE IDs, or lists of outdated dependencies. Each finding must be independently validated, with evidence demonstrating its exploitability and security impact within the affected product or service.
 
 Choreo Labs product and service subscribers (customers) requiring security scan report analysis should submit their reports through the Support Portal, as described in [Customer Scan Report Submissions]({{#base_path#}}/security-processes/vulnerability-management-process/#customer-scan-report-submissions).
+
+<!-- Choreo Labs' CNA entry on cve.org links this section. -->
+<a id="products-services-in-scope"></a>
+
+## Products and services in scope
+
+The Choreo Labs Security Reward and Acknowledgement Program covers security issues affecting Choreo Labs products and services, including self-hosted, SaaS, and hybrid offerings.
+
+### Supported products and services
+
+The program covers products and services offered under the following Choreo Labs platforms:
+
+- Agent Platform
+- API Platform
+- Integration Platform
+- Identity Platform
+- Engineering Platform
+
+Refer to [Choreo Labs Products](https://choreolabs.com/products/downloads/) for information on available products, platforms, and Solutions.
+
+Choreo Labs Solutions are also eligible for acknowledgement consideration, subject to the applicable program requirements.
+
+### Product version eligibility
+
+For versioned products, reward consideration primarily applies to versions within Full Support, as defined in the [Choreo Labs Support Matrix](https://choreolabs.com/products/support-matrix/).
+
+Findings affecting other product versions are assessed on a case-by-case basis, considering the applicable support lifecycle, demonstrated security impact, and whether the underlying vulnerability has previously been identified, addressed, or disclosed.
+
+The acceptance of a report does not extend the support lifecycle or security update obligations applicable to the affected product version.
 
 <a id="rules"></a>
 
@@ -73,9 +102,9 @@ To participate in the Choreo Labs Security Reward and Acknowledgement Program, r
 ### Authorized security testing
 
 - Conduct security testing only against self-hosted deployments on infrastructure you own or control, or authorized accounts and tenants within Choreo Labs offerings.
-- When testing Choreo Labs-managed services, comply with the terms of use that apply to the service.
+- When testing Choreo Labs cloud services, comply with the terms of use that apply to the service.
 - For hybrid offerings, ensure that testing remains within the authorized boundaries of the affected components.
-- Where a vulnerability can be reproduced against a self-hosted equivalent, use an isolated self-hosted test environment.
+- Where an issue can be reproduced against a self-hosted equivalent, use an isolated self-hosted test environment.
 - Use test accounts and synthetic data under your control.
 - If testing results in unexpected access to sensitive information or resources outside your authorized environment, stop testing and report the finding immediately.
 
@@ -89,9 +118,9 @@ The following activities are prohibited and do not qualify for rewards:
 - Denial-of-service testing, resource exhaustion, large-scale fuzzing, or other destructive or disruptive testing against Choreo Labs-managed services.
 - Unauthorized access to customer or third-party systems.
 - Accessing, modifying, deleting, or extracting data belonging to other users, tenants, subscribers, or third parties.
-- Establishing persistence, introducing malicious artifacts, or performing activities beyond what is necessary to demonstrate the vulnerability.
+- Establishing persistence, introducing malicious artifacts, or performing activities beyond what is necessary to demonstrate the issue.
 
-Application-level denial-of-service vulnerabilities may be reported where the vulnerability can be safely demonstrated in an authorized, isolated test environment.
+Application-level denial-of-service issues may be reported where the issue can be safely demonstrated in an authorized, isolated test environment.
 
 ### Out-of-scope environments
 
@@ -111,7 +140,7 @@ The exclusion of a deployment from authorized testing does not automatically exc
 
 ## Report format
 
-Submit a separate report for each distinct vulnerability. Findings affecting multiple endpoints, parameters, or components due to the same underlying vulnerability should be consolidated into a single report.
+Submit a separate report for each distinct security issue. Findings affecting multiple endpoints, parameters, or components due to the same underlying issue should be consolidated into a single report.
 
 Reports must be submitted in English using the format below.
 
@@ -122,7 +151,7 @@ Remove credentials, authentication tokens, private keys, personal data, and othe
 Use the following subject format:
 
 ```text
-[Suggested severity] Product or service: Short description of the vulnerability
+[Suggested severity] Product or service: Short description of the issue
 ```
 
 The suggested severity must be Critical, High, Medium, or Low, based on the [Common Vulnerability Scoring System (CVSS) v3.1](https://www.first.org/cvss/v3.1/specification-document).
@@ -156,7 +185,7 @@ Prerequisites:
 < Required authentication, privileges, permissions, or conditions >
 
 Summary:
-< Brief description of the vulnerability >
+< Brief description of the issue >
 
 Steps to reproduce:
 < Clear and reproducible steps >
@@ -190,12 +219,12 @@ The suggested severity reflects the reporter's assessment and must be supported 
 
 ### Reports prepared using automated or AI tools
 
-Automated security testing tools and AI-assisted tools may be used to identify vulnerabilities and prepare reports. However, the reporter remains responsible for the accuracy and validity of the submitted information.
+Automated security testing tools and AI-assisted tools may be used to identify security issues and prepare reports. However, the reporter remains responsible for the accuracy and validity of the submitted information.
 
 - Independently verify each finding against a running product or service.
 - Confirm that the referenced endpoints, components, configuration settings, and product versions exist in the affected offering.
 - Provide actual observed results rather than hypothetical attack scenarios or generated proof-of-concept output.
-- Disclose the automated or AI tools used to identify the vulnerability or prepare the report.
+- Disclose the automated or AI tools used to identify the issue or prepare the report.
 - Review the report before submission.
 
 The use of automated or AI-assisted tools does not, by itself, affect reward eligibility. Unverified, speculative, or fabricated findings will not be accepted.
@@ -204,28 +233,26 @@ The use of automated or AI-assisted tools does not, by itself, affect reward eli
 
 ### Assessment and response
 
-Choreo Labs aims to provide an initial response within seven days of receiving a vulnerability report.
-
-Reports are assessed in accordance with our [Vulnerability Management Process]({{#base_path#}}/security-processes/vulnerability-management-process/).
+Choreo Labs aims to provide an initial response within seven days of receiving a report.
 
 During the assessment, we may:
 
 - Request additional information or reproduction evidence.
 - Determine that the reported finding does not constitute a security vulnerability.
 - Identify the finding as previously reported, disclosed, or internally known.
-- Confirm the finding as a security vulnerability and proceed with the applicable remediation process.
+- Confirm the finding as a security vulnerability and remediate it in accordance with our [Vulnerability Management Process]({{#base_path#}}/security-processes/vulnerability-management-process/).
 
 An acknowledgement of receipt does not constitute acceptance of the finding as a vulnerability, confirmation of severity, CVE assignment, or reward eligibility.
 
-Provide all follow-up information in the original email thread. Repeated submissions of the same finding do not constitute separate vulnerability reports.
+Provide all follow-up information in the original email thread. Repeated submissions of the same finding do not constitute separate reports.
 
 <a id="responsible-disclosure"></a>
 
 ### Disclosure
 
-Maintain the confidentiality of reported vulnerabilities and follow the coordinated disclosure process.
+Maintain the confidentiality of reported security issues and follow the coordinated disclosure process.
 
-Remediation and disclosure timelines depend on the nature and severity of the vulnerability, the affected products and services, and the applicable vulnerability management process.
+Remediation and disclosure timelines depend on the nature and severity of the vulnerability, the affected products and services, and the [Vulnerability Management Process]({{#base_path#}}/security-processes/vulnerability-management-process/).
 
 For accepted vulnerabilities, Choreo Labs coordinates disclosure with the reporter in accordance with its established vulnerability management and coordinated disclosure processes.
 
@@ -243,35 +270,6 @@ Vulnerabilities addressed within Choreo Labs-managed services may be communicate
 
 CVE assignment, vulnerability acceptance, and reward eligibility are assessed independently.
 
-<!-- Choreo Labs' CNA entry on cve.org links this section. -->
-<a id="products-services-in-scope"></a>
-
-## Products and services in scope
-
-The Choreo Labs Security Reward and Acknowledgement Program covers security vulnerabilities affecting Choreo Labs products and services, including self-hosted, SaaS, and hybrid offerings.
-
-### Supported products and services
-
-The program covers products and services offered under the following Choreo Labs platforms:
-
-- Agent Platform
-- API Platform
-- Integration Platform
-- Identity Platform
-- Engineering Platform
-
-Refer to [Choreo Labs Products](https://choreolabs.com/products/downloads/) for information on available products, platforms, and Solutions.
-
-Choreo Labs Solutions are also eligible for acknowledgement consideration, subject to the applicable program requirements.
-
-### Product version eligibility
-
-For versioned products, reward consideration primarily applies to versions within Full Support, as defined in the [Choreo Labs Support Matrix](https://choreolabs.com/products/support-matrix/).
-
-Findings affecting other product versions are assessed on a case-by-case basis, considering the applicable support lifecycle, demonstrated security impact, and whether the underlying vulnerability has previously been identified, addressed, or disclosed.
-
-The acceptance of a vulnerability report does not extend the support lifecycle or security update obligations applicable to the affected product version.
-
 ## Non-qualifying findings
 
 The following categories generally do not qualify for monetary rewards unless a significant security impact is demonstrated.
@@ -287,7 +285,7 @@ Choreo Labs may assess and address such findings as part of its ongoing security
 - Cross-domain referrer leakage without exposure of sensitive information.
 - Software version disclosure, server identification headers, and stack traces without exposure of sensitive information.
 - Findings based solely on theoretical attack scenarios.
-- Findings without sufficient evidence to reproduce and demonstrate the vulnerability.
+- Findings without sufficient evidence to reproduce and demonstrate the issue.
 - Known CVEs in third-party dependencies without demonstrated exploitability within the affected Choreo Labs product or service.
 - Outdated third-party libraries or frameworks without demonstrated security impact.
 
@@ -338,6 +336,6 @@ A confirmed vulnerability does not automatically guarantee a reward.
 - Failure to comply with the program rules may result in disqualification from reward consideration.
 ### Reward payment
 
-Rewards are paid by wire transfer, subject to applicable restrictions. Bank account details are requested after a reward is confirmed and must not be included in the vulnerability report.
+Rewards are paid by wire transfer, subject to applicable restrictions. Bank account details are requested after a reward is confirmed and must not be included in the report.
 
 Reward processing takes place following remediation and the applicable vulnerability announcement or disclosure process.
