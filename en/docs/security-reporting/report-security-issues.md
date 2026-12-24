@@ -42,7 +42,7 @@ Choreo Labs product and service subscribers (customers) may report security issu
 
 <a id="confidentiality"></a>
 
-Security issue reports are handled confidentially and shared only with authorized personnel involved in their assessment, remediation, and disclosure.
+Security reports are handled confidentially and shared only with authorized personnel involved in their assessment, remediation, and disclosure.
 
 To report abusive activity or malicious content on a Choreo Labs-owned domain, refer to [Reporting Service Abuse or Malicious Content]({{#base_path#}}/security-reporting/abuse-report/).
 
