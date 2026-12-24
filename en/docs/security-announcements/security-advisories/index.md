@@ -9,6 +9,6 @@ category: security-announcements
 
 Following pages list the security advisories that we have released in each year. For information regarding the vulnerability management process that we follow, refer Choreo Labs Security Vulnerability Management Process page.
 
-We are a [CVE Numbering Authority (CNA)](https://www.cve.org/PartnerInformation/ListofPartners/partner/WSO2); our [CVE assignment]({{#base_path#}}/security-reporting/reward-and-acknowledgement-program/#cve-assignment) scope is on the Reward and Acknowledgement Program page. Advisories published before we became a CNA give a CVE ID only where another CNA, such as MITRE, assigned one.
+We are a [CVE Numbering Authority (CNA)](https://www.cve.org/PartnerInformation/ListofPartners/partner/WSO2); our [CVE assignment]({{#base_path#}}/security-reporting/report-security-issues/#cve-assignment) scope is on the Report Security Issues page. Advisories published before we became a CNA give a CVE ID only where another CNA, such as MITRE, assigned one.
 
 <!-- The build lists the year pages here, newest first. -->
