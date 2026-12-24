@@ -42,7 +42,7 @@ Choreo Labs product and service subscribers (customers) may report security issu
 
 <a id="confidentiality"></a>
 
-Security reports are handled confidentially and shared only with authorized personnel involved in their assessment, remediation, and disclosure.
+Security reports are handled confidentially and shared only with authorized personnel involved in their assessment, remediation, and disclosure. Maintain the confidentiality of reported security issues.
 
 To report abusive activity or malicious content on a Choreo Labs-owned domain, refer to [Reporting Service Abuse or Malicious Content]({{#base_path#}}/security-reporting/abuse-report/).
 
@@ -90,6 +90,35 @@ Choreo Labs Solutions are also eligible for acknowledgement consideration, subje
 For versioned products, reward consideration primarily applies to versions within Full Support, as defined in the [Choreo Labs Support Matrix](https://choreolabs.com/products/support-matrix/).
 
 Findings affecting other product versions are assessed on a case-by-case basis, considering the applicable support lifecycle, demonstrated security impact, and whether the underlying vulnerability has previously been identified, addressed, or disclosed.
+
+## Non-qualifying findings
+
+The following categories generally do not qualify for monetary rewards unless a significant security impact is demonstrated.
+
+Choreo Labs may assess and address such findings as part of its ongoing security improvement activities.
+
+### Findings without demonstrated security impact
+
+- Self-XSS, where the payload can only be triggered by the user who introduces it.
+- Clickjacking and tabnabbing without demonstrated security impact.
+- Cross-site request forgery (CSRF) affecting actions without significant security impact.
+- Open redirects without a demonstrated security impact.
+- Cross-domain referrer leakage without exposure of sensitive information.
+- Software version disclosure, server identification headers, and stack traces without exposure of sensitive information.
+- Findings based solely on theoretical attack scenarios.
+- Findings without sufficient evidence to reproduce and demonstrate the issue.
+- Known CVEs in third-party dependencies without demonstrated exploitability within the affected Choreo Labs product or service.
+- Outdated third-party libraries or frameworks without demonstrated security impact.
+
+### Hardening and configuration-related findings
+
+- Findings arising solely from deployment configurations that do not follow the published security guidelines.
+- Missing or weak HTTP security headers without demonstrated security impact.
+- SSL/TLS configuration recommendations without demonstrated security impact.
+- Missing cookie security attributes without demonstrated security impact.
+- Lack of rate limiting without a demonstrated security impact.
+- DNS and email authentication configuration recommendations without demonstrated security impact.
+- Exposure of administrative interfaces resulting solely from deployment configurations that do not follow the published security guidelines.
 
 <a id="rules"></a>
 
@@ -238,64 +267,37 @@ During the assessment, we may:
 - Request additional information or reproduction evidence.
 - Determine that the reported finding does not constitute a security vulnerability.
 - Identify the finding as previously reported, disclosed, or internally known.
-- Confirm the finding as a security vulnerability and remediate it in accordance with our [Vulnerability Management Process]({{#base_path#}}/security-processes/vulnerability-management-process/).
+- Confirm the finding as a security vulnerability.
 
 An acknowledgement of receipt does not constitute acceptance of the finding as a vulnerability, confirmation of severity, CVE assignment, or reward eligibility.
 
 Provide all follow-up information in the original email thread. Repeated submissions of the same finding do not constitute separate reports.
 
-<a id="responsible-disclosure"></a>
+<a id="cve-assignment"></a>
 
-### Disclosure
+### Remediation and CVE assignment
 
-Maintain the confidentiality of reported security issues and follow the coordinated disclosure process.
-
-Remediation and disclosure timelines depend on the nature and severity of the vulnerability, the affected products and services, and the [Vulnerability Management Process]({{#base_path#}}/security-processes/vulnerability-management-process/).
-
-For accepted vulnerabilities, Choreo Labs coordinates disclosure with the reporter in accordance with its established vulnerability management and coordinated disclosure processes.
-
-### CVE assignment
+Confirmed vulnerabilities are remediated in accordance with our [Vulnerability Management Process]({{#base_path#}}/security-processes/vulnerability-management-process/). Remediation and disclosure timelines depend on the nature and severity of the vulnerability and the affected products and services.
 
 Choreo Labs is a [CVE Numbering Authority (CNA)](https://www.cve.org/PartnerInformation/ListofPartners/partner/WSO2).
 
 CVE assignment is assessed in accordance with the applicable CNA scope and CVE Program requirements.
 
-For confirmed vulnerabilities affecting independently deployable products and components, Choreo Labs assesses CVE assignment eligibility and publishes applicable [Security Advisories]({{#base_path#}}/security-announcements/security-advisories/).
+For confirmed vulnerabilities affecting independently deployable products and components, Choreo Labs assesses CVE assignment eligibility.
 
 For vulnerabilities affecting Choreo Labs-managed services, including SaaS and managed components of hybrid offerings, CVE assignment is assessed based on the applicable CVE Program requirements and the nature of the vulnerability.
 
-Vulnerabilities addressed within Choreo Labs-managed services may be communicated through [Cloud Security Bulletins]({{#base_path#}}/security-announcements/cloud-security-bulletins/) using a reference ID.
-
 CVE assignment, vulnerability acceptance, and reward eligibility are assessed independently.
 
-## Non-qualifying findings
+<a id="responsible-disclosure"></a>
 
-The following categories generally do not qualify for monetary rewards unless a significant security impact is demonstrated.
+### Public announcement
 
-Choreo Labs may assess and address such findings as part of its ongoing security improvement activities.
+For accepted vulnerabilities, Choreo Labs coordinates disclosure with the reporter in accordance with its established vulnerability management and coordinated disclosure processes.
 
-### Findings without demonstrated security impact
+Choreo Labs publishes applicable [Security Advisories]({{#base_path#}}/security-announcements/security-advisories/) for confirmed vulnerabilities affecting independently deployable products and components.
 
-- Self-XSS, where the payload can only be triggered by the user who introduces it.
-- Clickjacking and tabnabbing without demonstrated security impact.
-- Cross-site request forgery (CSRF) affecting actions without significant security impact.
-- Open redirects without a demonstrated security impact.
-- Cross-domain referrer leakage without exposure of sensitive information.
-- Software version disclosure, server identification headers, and stack traces without exposure of sensitive information.
-- Findings based solely on theoretical attack scenarios.
-- Findings without sufficient evidence to reproduce and demonstrate the issue.
-- Known CVEs in third-party dependencies without demonstrated exploitability within the affected Choreo Labs product or service.
-- Outdated third-party libraries or frameworks without demonstrated security impact.
-
-### Hardening and configuration-related findings
-
-- Findings arising solely from deployment configurations that do not follow the published security guidelines.
-- Missing or weak HTTP security headers without demonstrated security impact.
-- SSL/TLS configuration recommendations without demonstrated security impact.
-- Missing cookie security attributes without demonstrated security impact.
-- Lack of rate limiting without a demonstrated security impact.
-- DNS and email authentication configuration recommendations without demonstrated security impact.
-- Exposure of administrative interfaces resulting solely from deployment configurations that do not follow the published security guidelines.
+Vulnerabilities addressed within Choreo Labs-managed services may be communicated through [Cloud Security Bulletins]({{#base_path#}}/security-announcements/cloud-security-bulletins/) using a reference ID.
 
 ## Rewards
 
