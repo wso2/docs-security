@@ -9,9 +9,7 @@ version: 4.0
 <p class="doc-info">Version: 4.0</p>
 ___
 
-Choreo Labs welcomes responsible disclosure of security issues affecting its products and services, including self-hosted, SaaS, and hybrid offerings.
-
-Eligible findings may qualify for monetary rewards and recognition through the Choreo Labs [Security Reward and Acknowledgement Program](#rewards).
+Choreo Labs welcomes responsible disclosure of security issues affecting its products and services, including self-hosted, SaaS, and hybrid offerings. Eligible findings may qualify for monetary rewards and recognition through the Choreo Labs [Security Reward and Acknowledgement Program](#rewards).
 
 <a id="submitting-the-report"></a>
 <a id="security-mailing-lists"></a>
@@ -81,21 +79,15 @@ The program covers products and services offered under the following Choreo Labs
 - Identity Platform
 - Engineering Platform
 
-Refer to [Choreo Labs Products](https://choreolabs.com/products/downloads/) for information on available products, platforms, and Solutions.
-
-Choreo Labs Solutions are also eligible for acknowledgement consideration, subject to the applicable program requirements.
+Refer to [Choreo Labs Products](https://choreolabs.com/products/downloads/) for information on available products, platforms, and Solutions. Choreo Labs Solutions are also eligible for acknowledgement consideration, subject to the applicable program requirements.
 
 ### Product version eligibility
 
-For versioned products, reward consideration primarily applies to versions within Full Support, as defined in the [Choreo Labs Support Matrix](https://choreolabs.com/products/support-matrix/).
-
-Findings affecting other product versions are assessed on a case-by-case basis, considering the applicable support lifecycle, demonstrated security impact, and whether the underlying vulnerability has previously been identified, addressed, or disclosed.
+For versioned products, reward consideration primarily applies to versions within Full Support, as defined in the [Choreo Labs Support Matrix](https://choreolabs.com/products/support-matrix/). Findings affecting other product versions are assessed on a case-by-case basis, considering the applicable support lifecycle, demonstrated security impact, and whether the underlying vulnerability has previously been identified, addressed, or disclosed.
 
 ## Non-qualifying findings
 
-The following categories generally do not qualify for monetary rewards unless a significant security impact is demonstrated.
-
-Choreo Labs may assess and address such findings as part of its ongoing security improvement activities.
+The following categories generally do not qualify for monetary rewards unless a significant security impact is demonstrated. Choreo Labs may assess and address such findings as part of its ongoing security improvement activities.
 
 ### Findings without demonstrated security impact
 
@@ -160,17 +152,13 @@ The following environments are excluded from the reward program and are not auth
 - Subscriber-owned or customer-managed deployments other than authorized test environments controlled by the reporter.
 - Third-party systems, services, and infrastructure.
 
-Security concerns affecting these environments may still be reported through the appropriate reporting channel.
-
-The exclusion of a deployment from authorized testing does not automatically exclude an underlying Choreo Labs product vulnerability from assessment.
+Security concerns affecting these environments may still be reported through the appropriate reporting channel. The exclusion of a deployment from authorized testing does not automatically exclude an underlying Choreo Labs product vulnerability from assessment.
 
 <a id="what-to-include-in-the-report"></a>
 
 ## Report format
 
-Submit a separate report for each distinct security issue. Findings affecting multiple endpoints, parameters, or components due to the same underlying issue should be consolidated into a single report.
-
-Reports must be submitted in English using the format below.
+Reports must be submitted in English using the format below. Submit a separate report for each distinct security issue. Findings affecting multiple endpoints, parameters, or components due to the same underlying issue should be consolidated into a single report.
 
 Remove credentials, authentication tokens, private keys, other people's personal data, and other sensitive information from the report and supporting evidence.
 
@@ -182,9 +170,7 @@ Use the following subject format:
 [Suggested severity] Product or service: Short description of the issue
 ```
 
-The suggested severity must be Critical, High, Medium, or Low, based on the [Common Vulnerability Scoring System (CVSS) v3.1](https://www.first.org/cvss/v3.1/specification-document).
-
-Include the affected product version where applicable.
+The suggested severity must be Critical, High, Medium, or Low, based on the [Common Vulnerability Scoring System (CVSS) v3.1](https://www.first.org/cvss/v3.1/specification-document). Include the affected product version where applicable.
 
 Example:
 
@@ -280,15 +266,9 @@ Provide all follow-up information in the original email thread or support ticket
 
 Confirmed vulnerabilities are remediated in accordance with our [Vulnerability Management Process]({{#base_path#}}/security-processes/vulnerability-management-process/). Remediation and disclosure timelines depend on the nature and severity of the vulnerability and the affected products and services.
 
-Choreo Labs is a [CVE Numbering Authority (CNA)](https://www.cve.org/PartnerInformation/ListofPartners/partner/WSO2).
+Choreo Labs is a [CVE Numbering Authority (CNA)](https://www.cve.org/PartnerInformation/ListofPartners/partner/WSO2). CVE assignment is assessed in accordance with the applicable CNA scope and CVE Program requirements.
 
-CVE assignment is assessed in accordance with the applicable CNA scope and CVE Program requirements.
-
-For confirmed vulnerabilities affecting independently deployable products and components, Choreo Labs assesses CVE assignment eligibility.
-
-For vulnerabilities affecting Choreo Labs-managed services, including SaaS and managed components of hybrid offerings, CVE assignment is assessed based on the applicable CVE Program requirements and the nature of the vulnerability.
-
-CVE assignment, vulnerability acceptance, and reward eligibility are assessed independently.
+For confirmed vulnerabilities affecting independently deployable products and components, Choreo Labs assesses CVE assignment eligibility. For vulnerabilities affecting Choreo Labs-managed services, including SaaS and managed components of hybrid offerings, CVE assignment is assessed based on the applicable CVE Program requirements and the nature of the vulnerability. CVE assignment, vulnerability acceptance, and reward eligibility are assessed independently.
 
 <a id="responsible-disclosure"></a>
 
@@ -296,9 +276,7 @@ CVE assignment, vulnerability acceptance, and reward eligibility are assessed in
 
 For accepted vulnerabilities, Choreo Labs coordinates disclosure with the reporter in accordance with its established vulnerability management and coordinated disclosure processes.
 
-Choreo Labs publishes applicable [Security Advisories]({{#base_path#}}/security-announcements/security-advisories/) for confirmed vulnerabilities affecting independently deployable products and components.
-
-Vulnerabilities addressed within Choreo Labs-managed services may be communicated through [Cloud Security Bulletins]({{#base_path#}}/security-announcements/cloud-security-bulletins/) using a reference ID.
+Choreo Labs publishes applicable [Security Advisories]({{#base_path#}}/security-announcements/security-advisories/) for confirmed vulnerabilities affecting independently deployable products and components. Vulnerabilities addressed within Choreo Labs-managed services may be communicated through [Cloud Security Bulletins]({{#base_path#}}/security-announcements/cloud-security-bulletins/) using a reference ID.
 
 ## Rewards
 
@@ -315,9 +293,7 @@ Severity is assessed by Choreo Labs using the [Common Vulnerability Scoring Syst
 | Medium   | 4.0 to 6.9  | USD 100 |
 | Low      | 0.1 to 3.9  | USD 50  |
 
-These reward amounts apply to eligible vulnerabilities reported on or after July 1, 2026.
-
-Eligible vulnerabilities reported before this date qualify for a flat reward of USD 50.
+These reward amounts apply to eligible vulnerabilities reported on or after July 1, 2026. Eligible vulnerabilities reported before this date qualify for a flat reward of USD 50.
 
 ### Reward eligibility
 
@@ -337,6 +313,4 @@ A confirmed vulnerability does not automatically guarantee a reward.
 - Failure to comply with the program rules may result in disqualification from reward consideration.
 ### Reward payment
 
-Rewards are paid by wire transfer, subject to applicable restrictions. Bank account details are requested after a reward is confirmed and must not be included in the report.
-
-Reward processing takes place following remediation and the applicable vulnerability announcement or disclosure process.
+Rewards are paid by wire transfer, subject to applicable restrictions. Bank account details are requested after a reward is confirmed and must not be included in the report. Reward processing takes place following remediation and the applicable vulnerability announcement or disclosure process.
