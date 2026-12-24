@@ -297,20 +297,14 @@ These reward amounts apply to eligible vulnerabilities reported on or after July
 
 ### Reward eligibility
 
-All reported findings are assessed by Choreo Labs. Reward eligibility, severity, the applicable reward amount, and public acknowledgement are determined based on the outcome of the assessment.
+A finding is considered for a reward when it is confirmed as a vulnerability, is within the [Products and services in scope](#products-services-in-scope), is not listed under [Non-qualifying findings](#non-qualifying-findings), and follows the [Testing rules](#testing-rules).
 
-Factors considered include:
-
-- Demonstrated security impact on the confidentiality, integrity, or availability of the affected product or service.
-- Whether the affected product, service, and finding fall within the program scope.
-- The applicable product support lifecycle and whether the underlying vulnerability has already been addressed in a subsequent product version or security update.
-
-A confirmed vulnerability does not automatically guarantee a reward.
-
-- Rewards are considered only for the first reporter who responsibly discloses a previously unknown vulnerability and provides sufficient information for its validation.
-- Multiple reports arising from the same underlying vulnerability are generally treated as a single finding.
+- Rewards are considered only for the first reporter who responsibly discloses a previously unknown vulnerability.
 - Previously reported, disclosed, or internally identified vulnerabilities are generally not eligible for rewards.
-- Failure to comply with the program rules may result in disqualification from reward consideration.
+- Multiple reports arising from the same underlying vulnerability are generally treated as a single finding.
+
+Reward eligibility, severity, the applicable reward amount, and public acknowledgement are determined by Choreo Labs based on the outcome of the assessment. A confirmed vulnerability does not automatically guarantee a reward.
+
 ### Reward payment
 
 Rewards are paid by wire transfer, subject to applicable restrictions. Bank account details are requested after a reward is confirmed and must not be included in the report. Reward processing takes place following remediation and the applicable vulnerability announcement or disclosure process.
