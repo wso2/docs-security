@@ -9,7 +9,7 @@ version: 4.0
 <p class="doc-info">Version: 4.0</p>
 ___
 
-Choreo Labs welcomes responsible disclosure of security vulnerabilities affecting its products, services, and open-source projects, including self-hosted, SaaS, and hybrid offerings.
+Choreo Labs welcomes responsible disclosure of security vulnerabilities affecting its products and services, including self-hosted, SaaS, and hybrid offerings.
 
 We encourage security researchers and community members to report verified security vulnerabilities through the confidential reporting channels documented on this page.
 
@@ -46,7 +46,7 @@ Security researchers and community members should report security vulnerabilitie
 | Scope | Email address |
 | --- | --- |
 | Security vulnerabilities affecting Choreo Labs-managed cloud services, including SaaS and managed components of hybrid offerings | [cloud-security@choreolabs.com](mailto:cloud-security@choreolabs.com) |
-| Security vulnerabilities affecting self-hosted products, independently deployable components, open-source projects, and other security concerns relevant to Choreo Labs | [security@choreolabs.com](mailto:security@choreolabs.com) |
+| Security vulnerabilities affecting self-hosted products and independently deployable components, and other security concerns relevant to Choreo Labs | [security@choreolabs.com](mailto:security@choreolabs.com) |
 
 If you are unsure which reporting channel applies, submit your report to [security@choreolabs.com](mailto:security@choreolabs.com).
 
@@ -103,7 +103,7 @@ Provide the following information where applicable. Use `Not applicable` or `Not
 
 ```text
 Product or service:
-< Name of the affected product, service, or open-source project >
+< Name of the affected product or service >
 
 Deployment model:
 < Self-hosted | SaaS | Hybrid >
@@ -184,7 +184,7 @@ The use of automated or AI-assisted tools does not, by itself, affect reward eli
 
 ## Products and services in scope
 
-The Choreo Labs Security Reward and Acknowledgement Program covers security vulnerabilities affecting Choreo Labs products, services, and open-source projects, including self-hosted, SaaS, and hybrid offerings.
+The Choreo Labs Security Reward and Acknowledgement Program covers security vulnerabilities affecting Choreo Labs products and services, including self-hosted, SaaS, and hybrid offerings.
 
 A reported vulnerability must demonstrate a genuine security impact on the confidentiality, integrity, or availability of an affected product or service to be considered for a reward.
 
