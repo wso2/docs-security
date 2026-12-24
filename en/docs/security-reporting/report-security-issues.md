@@ -142,7 +142,8 @@ The following activities are prohibited and do not qualify for rewards:
 - Social engineering or phishing targeting employees, subscribers, partners, or community members.
 - Physical security testing of offices, data centers, or other facilities.
 - Network-level or volumetric denial-of-service attacks.
-- Denial-of-service testing, resource exhaustion, large-scale fuzzing, or other destructive or disruptive testing against Choreo Labs-managed services.
+- Denial-of-service testing, resource exhaustion, large-scale fuzzing, or other disruptive testing against Choreo Labs-managed services.
+- Destructive testing or testing that disrupts shared services.
 - Unauthorized access to customer or third-party systems.
 - Accessing, modifying, deleting, or extracting data belonging to other users, tenants, subscribers, or third parties.
 - Establishing persistence, introducing malicious artifacts, or performing activities beyond what is necessary to demonstrate the issue.
@@ -171,7 +172,7 @@ Submit a separate report for each distinct security issue. Findings affecting mu
 
 Reports must be submitted in English using the format below.
 
-Remove credentials, authentication tokens, private keys, personal data, and other sensitive information from the report and supporting evidence.
+Remove credentials, authentication tokens, private keys, other people's personal data, and other sensitive information from the report and supporting evidence.
 
 ### Subject
 
@@ -271,7 +272,7 @@ During the assessment, we may:
 
 An acknowledgement of receipt does not constitute acceptance of the finding as a vulnerability, confirmation of severity, CVE assignment, or reward eligibility.
 
-Provide all follow-up information in the original email thread. Repeated submissions of the same finding do not constitute separate reports.
+Provide all follow-up information in the original email thread or support ticket. Repeated submissions of the same finding do not constitute separate reports.
 
 <a id="cve-assignment"></a>
 
