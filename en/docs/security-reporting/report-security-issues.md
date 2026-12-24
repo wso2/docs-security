@@ -307,4 +307,4 @@ Reward eligibility, severity, the applicable reward amount, and public acknowled
 
 ### Reward payment
 
-Rewards are paid by wire transfer, subject to applicable restrictions. Bank account details are requested after a reward is confirmed and must not be included in the report. Reward processing takes place following remediation and the applicable vulnerability announcement or disclosure process.
+Rewards are paid by wire transfer, subject to applicable restrictions. Reward processing takes place following remediation and the applicable vulnerability announcement.
