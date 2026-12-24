@@ -11,7 +11,7 @@ ___
 
 Choreo Labs welcomes responsible disclosure of security issues affecting its products and services, including self-hosted, SaaS, and hybrid offerings.
 
-Eligible findings may qualify for monetary rewards and recognition through the Choreo Labs Security [Reward and Acknowledgement Program](#rewards).
+Eligible findings may qualify for monetary rewards and recognition through the Choreo Labs [Security Reward and Acknowledgement Program](#rewards).
 
 <a id="submitting-the-report"></a>
 <a id="security-mailing-lists"></a>
@@ -69,7 +69,7 @@ Choreo Labs product and service subscribers (customers) requiring security scan 
 
 ## Products and services in scope
 
-The Choreo Labs Security Reward and Acknowledgement Program covers security issues affecting Choreo Labs products and services, including self-hosted, SaaS, and hybrid offerings.
+The Choreo Labs [Security Reward and Acknowledgement Program](#rewards) covers security issues affecting Choreo Labs products and services, including self-hosted, SaaS, and hybrid offerings.
 
 ### Supported products and services
 
@@ -91,13 +91,11 @@ For versioned products, reward consideration primarily applies to versions withi
 
 Findings affecting other product versions are assessed on a case-by-case basis, considering the applicable support lifecycle, demonstrated security impact, and whether the underlying vulnerability has previously been identified, addressed, or disclosed.
 
-The acceptance of a report does not extend the support lifecycle or security update obligations applicable to the affected product version.
-
 <a id="rules"></a>
 
 ## Testing rules
 
-To participate in the Choreo Labs Security Reward and Acknowledgement Program, reporters must comply with the following requirements.
+To participate in the Choreo Labs [Security Reward and Acknowledgement Program](#rewards), reporters must comply with the following requirements.
 
 ### Authorized security testing
 
