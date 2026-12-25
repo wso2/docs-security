@@ -7,7 +7,7 @@ category: security-reporting
 
 The researchers and companies listed below have helped make Choreo Labs products and services safer by responsibly disclosing security vulnerabilities. Each entry represents one or more reports against Choreo Labs products or services that the reporter worked with Choreo Labs to resolve.
 
-For the in-scope products and services, qualifying criteria, and reward terms, see [Report Security Issues](../report-security-issues.md).
+For the in-scope products and services and acknowledgement criteria, see [Report Security Issues](../report-security-issues.md).
 
 ## 2026
 
